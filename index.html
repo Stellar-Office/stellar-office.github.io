@@ -3,1898 +3,1387 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>StellarOffice v1.9 — Bộ Công Cụ Văn Phòng, Kế Toán &amp; Nhân Sự All-in-One Offline tại máy</title>
-  <meta name="description" content="StellarOffice v2.0: Tìm công cụ bằng Ctrl+K, báo giá &amp; so sánh báo giá NCC, công văn NĐ30, nhắc mốc nhân sự, báo cáo 1 trang; chuẩn hóa sao kê ngân hàng ra Excel &amp; đối chiếu khớp hóa đơn, đọc hóa đơn XML TT78, chuyển PDF sang Excel/Word giữ nguyên bố cục &amp; logo, phân tích tuổi nợ 5 mốc, chấm công tính lương, công cụ PDF &amp; che dữ liệu mật khi dùng AI — Offline tại máy trên Windows." />
+  <title>StellarOffice — Trợ lý văn phòng AI chạy offline trên Windows</title>
+  <meta name="description" content="StellarOffice v3.0 — Trợ lý văn phòng AI chạy offline trên Windows cho kế toán, nhân sự, hành chính, chủ doanh nghiệp nhỏ. Dữ liệu không rời máy." />
+  <link rel="canonical" href="https://stellar-office.github.io/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="StellarOffice — Trợ lý văn phòng AI chạy offline trên Windows" />
+  <meta property="og:description" content="StellarOffice v3.0 — Tự động hóa hóa đơn XML, đối chiếu sao kê, OCR PDF, Excel và bảng lương ngay trên máy tính Windows." />
+  <meta property="og:image" content="https://stellar-office.github.io/logo.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="StellarOffice — Trợ lý văn phòng AI chạy offline" />
+  <meta name="twitter:description" content="Trợ lý văn phòng AI chạy offline trên Windows. File không rời máy." />
+  <meta name="twitter:image" content="https://stellar-office.github.io/logo.png" />
   <link rel="icon" type="image/x-icon" href="favicon.ico" />
   <link rel="icon" type="image/png" href="logo.png" />
+
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "StellarOffice",
+    "operatingSystem": "Windows 10, Windows 11",
+    "applicationCategory": "BusinessApplication",
+    "softwareVersion": "3.0",
+    "downloadUrl": "https://github.com/Stellar-Office/stellar-office.github.io/releases/latest/download/StellarOffice_Setup_Offline.exe"
+  }
+  </script>
+
+  <link rel="stylesheet" href="vendor/splitting.css" />
+  <script src="https://cdn.tailwindcss.com/3.4.16"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            bg0: '#05070F',
+            bg1: '#0A0E1A',
+            surface: '#0F172A',
+            line: '#1E293B',
+            ink: '#F8FAFC',
+            muted: '#94A3B8',
+            electric: '#3B82F6',
+            electric2: '#60A5FA',
+            softgold: '#E5C76B',
+          },
+          fontFamily: {
+            sans: ['"Be Vietnam Pro"', 'Segoe UI', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
   <style>
-    :root {
-      --navy-950: #09192F;
-      --navy-900: #0F294A;
-      --navy-800: #1B365D;
-      --navy-700: #254A7C;
-      --blue-600: #1D63B8;
-      --blue-500: #2B7CD3;
-      --blue-100: #E6F1FC;
-      --blue-50: #F0F7FF;
-      --emerald-700: #047857;
-      --emerald-600: #059669;
-      --emerald-50: #ECFDF5;
-      --emerald-border: #A7F3D0;
-      --amber-700: #B45309;
-      --amber-50: #FFFBEB;
-      --amber-border: #FDE68A;
-      --red-600: #B91C1C;
-      --red-50: #FEF2F2;
-      --bg: #F8FAFC;
-      --surface: #FFFFFF;
-      --surface-soft: #F1F5F9;
-      --border: #E2E8F0;
-      --border-strong: #CBD5E1;
-      --text: #0F172A;
-      --secondary: #475569;
-      --muted: #64748B;
-      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
-      --shadow-md: 0 10px 30px -10px rgba(15, 41, 74, 0.12), 0 2px 6px rgba(15, 23, 42, 0.04);
-      --shadow-lg: 0 24px 56px -14px rgba(15, 41, 74, 0.22);
-      --radius: 14px;
+    html, body {
+      overflow-x: clip;
+      background: linear-gradient(180deg, #05070F 0%, #0A0E1A 100%);
+      color: #94A3B8;
+      font-family: 'Be Vietnam Pro', 'Segoe UI', sans-serif;
     }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
-    body {
-      background: var(--bg);
-      color: var(--text);
-      font-family: 'Inter', 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
-      line-height: 1.62;
-      -webkit-font-smoothing: antialiased;
-    }
-    .wrap { max-width: 1140px; margin: 0 auto; padding: 0 24px; }
-
-    /* =====================================================================
-       Sticky Top Navigation
-       ===================================================================== */
-    header {
-      background: rgba(255, 255, 255, 0.92);
+    .glass-nav {
+      background: rgba(5, 7, 15, 0.82);
       backdrop-filter: blur(14px);
-      border-bottom: 1px solid var(--border);
-      position: sticky;
-      top: 0;
-      z-index: 50;
+      -webkit-backdrop-filter: blur(14px);
     }
-    .nav {
-      height: 66px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
+    .glass-panel {
+      background: rgba(15, 23, 42, 0.65);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid #1E293B;
     }
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      text-decoration: none;
-      color: var(--navy-900);
-      font-weight: 800;
-      font-size: 17px;
-      letter-spacing: -0.025em;
-    }
-    .brand img {
-      width: 32px;
-      height: 32px;
-      border-radius: 8px;
-      box-shadow: 0 2px 8px rgba(15, 41, 74, 0.2);
-    }
-    .ver-pill {
-      font-size: 11px;
-      font-weight: 700;
-      padding: 2px 8px;
-      border-radius: 999px;
-      background: var(--blue-100);
-      color: var(--navy-800);
-      border: 1px solid #C2DCF8;
-      letter-spacing: 0.01em;
-    }
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 24px;
-      font-size: 13.8px;
-      color: var(--secondary);
-    }
-    .nav-links a {
-      color: inherit;
-      text-decoration: none;
-      font-weight: 500;
-      transition: color 0.15s;
-    }
-    .nav-links a:hover { color: var(--navy-800); }
-    .nav-actions { display: flex; align-items: center; gap: 10px; }
-
-    /* Buttons */
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 11px 20px;
-      border-radius: 9px;
-      font-size: 14px;
-      font-weight: 600;
-      text-decoration: none;
-      cursor: pointer;
-      transition: all 0.16s ease;
-      border: 1px solid transparent;
-      white-space: nowrap;
-      font-family: inherit;
-    }
-    .btn-sm { padding: 8px 14px; font-size: 13px; }
-    .btn-primary {
-      background: linear-gradient(135deg, var(--navy-800), var(--navy-900));
-      color: #FFFFFF;
-      box-shadow: 0 6px 18px rgba(15, 41, 74, 0.24);
-    }
-    .btn-primary:hover {
-      background: linear-gradient(135deg, var(--navy-700), var(--navy-800));
-      transform: translateY(-1px);
-      box-shadow: 0 10px 24px rgba(15, 41, 74, 0.30);
-    }
-    .btn-outline {
-      background: var(--surface);
-      color: var(--navy-900);
-      border-color: var(--border-strong);
-    }
-    .btn-outline:hover {
-      border-color: var(--navy-800);
-      background: var(--blue-50);
-    }
-    .btn-white {
-      background: #FFFFFF;
-      color: var(--navy-900);
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
-    }
-    .btn-white:hover {
-      background: #F1F5F9;
-      transform: translateY(-1px);
-    }
-
-    /* =====================================================================
-       Hero Section
-       ===================================================================== */
-    .hero-wrap {
-      background: radial-gradient(ellipse 80% 60% at 50% -10%, rgba(29, 99, 184, 0.12), transparent 70%),
-                  linear-gradient(180deg, #FFFFFF 0%, #F8FAFC 100%);
-      border-bottom: 1px solid var(--border);
-      padding: 64px 0 70px;
-    }
-    .hero-inner {
-      text-align: center;
-      max-width: 880px;
-      margin: 0 auto;
-    }
-    .trust-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 6px 14px;
-      border-radius: 999px;
-      font-size: 12.5px;
-      font-weight: 600;
-      background: var(--emerald-50);
-      color: var(--emerald-700);
-      border: 1px solid var(--emerald-border);
-      margin-bottom: 22px;
-    }
-    .trust-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--emerald-600);
-      box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.22);
-    }
-    .hero h1 {
-      font-size: clamp(30px, 4.4vw, 48px);
-      font-weight: 800;
-      letter-spacing: -0.032em;
-      line-height: 1.15;
-      color: var(--navy-950);
-      margin-bottom: 18px;
-    }
-    .hero h1 .hl {
-      background: linear-gradient(90deg, var(--navy-800), var(--blue-600));
+    .gradient-char .char {
+      background: linear-gradient(90deg, #3B82F6, #60A5FA);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
-      background-clip: text;
     }
-    .hero-sub {
-      font-size: 16.5px;
-      color: var(--secondary);
-      max-width: 720px;
-      margin: 0 auto 28px;
-      line-height: 1.65;
+    .hero-win {
+      max-width: 100%;
+      transform: perspective(1200px) rotateY(-6deg) rotateX(3deg);
+      box-shadow: 0 30px 70px rgba(0, 0, 0, 0.72), 0 0 60px rgba(59, 130, 246, 0.16);
     }
-    .hero-cta {
-      display: flex;
-      justify-content: center;
-      gap: 12px;
-      flex-wrap: wrap;
-      margin-bottom: 36px;
+    @keyframes chatTyping {
+      0%, 80%, 100% { transform: translateY(0); opacity: 0.35; }
+      40% { transform: translateY(-4px); opacity: 1; }
     }
-
-    /* Metric Proof Strip */
-    .proof-strip {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 14px;
-      max-width: 920px;
-      margin: 0 auto 44px;
-    }
-    .proof-item {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 14px 12px;
-      box-shadow: var(--shadow-sm);
-    }
-    .proof-item strong {
-      display: block;
-      font-size: 20px;
-      font-weight: 800;
-      color: var(--navy-900);
-      letter-spacing: -0.02em;
-    }
-    .proof-item span {
-      font-size: 12.2px;
-      color: var(--muted);
-    }
-
-    /* =====================================================================
-       Interactive Desktop App Showcase (Live Mini-Window Mockup)
-       ===================================================================== */
-    .app-mockup {
-      max-width: 980px;
-      margin: 0 auto;
-      background: #141B26;
-      border-radius: 16px;
-      border: 1px solid #2A3950;
-      box-shadow: var(--shadow-lg);
-      overflow: hidden;
-      text-align: left;
-      color: #E2E8F0;
-    }
-    .mock-titlebar {
-      height: 40px;
-      background: linear-gradient(90deg, #0F294A, #1B365D);
-      padding: 0 16px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-      font-size: 12.5px;
-    }
-    .mock-tb-left { display: flex; align-items: center; gap: 9px; font-weight: 600; color: #FFFFFF; }
-    .mock-tb-left img { width: 18px; height: 18px; border-radius: 4px; }
-    .mock-tb-pills { display: flex; align-items: center; gap: 8px; }
-    .mock-badge-ok {
-      font-size: 11px;
-      font-weight: 600;
-      padding: 2px 9px;
-      border-radius: 999px;
-      background: rgba(16, 185, 129, 0.18);
-      color: #6EE7B7;
-      border: 1px solid rgba(16, 185, 129, 0.4);
-    }
-    .mock-body {
-      display: grid;
-      grid-template-columns: 220px 1fr;
-      min-height: 320px;
-    }
-    .mock-sidebar {
-      background: #101620;
-      border-right: 1px solid #233044;
-      padding: 12px 10px;
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-    .mock-nav-btn {
-      width: 100%;
-      background: transparent;
-      border: 1px solid transparent;
-      color: #94A3B8;
-      padding: 9px 11px;
-      border-radius: 8px;
-      font-size: 12.5px;
-      font-weight: 600;
-      text-align: left;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-family: inherit;
-      transition: all 0.14s;
-    }
-    .mock-nav-btn:hover { background: rgba(255, 255, 255, 0.05); color: #F8FAFC; }
-    .mock-nav-btn.active {
-      background: rgba(56, 189, 248, 0.14);
-      border-color: rgba(56, 189, 248, 0.35);
-      color: #FFFFFF;
-    }
-    .mock-nav-tag {
-      font-size: 10px;
-      padding: 1px 6px;
-      border-radius: 4px;
-      background: rgba(16, 185, 129, 0.2);
-      color: #6EE7B7;
-    }
-    .mock-stage { padding: 20px 22px; display: flex; flex-direction: column; justify-content: space-between; gap: 14px; }
-    .mock-stage-pane { display: none; animation: fadeIn 0.22s ease; }
-    .mock-stage-pane.active { display: block; }
-    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
-    .mock-kicker {
-      font-size: 11px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: #38BDF8;
-      margin-bottom: 5px;
-    }
-    .mock-stage h3 { font-size: 18px; color: #FFFFFF; margin-bottom: 6px; letter-spacing: -0.015em; }
-    .mock-stage p { font-size: 13px; color: #94A3B8; margin-bottom: 14px; }
-    .mock-table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 12px;
-      background: #0D131D;
-      border-radius: 8px;
-      overflow: hidden;
-      border: 1px solid #243247;
-    }
-    .mock-table th {
-      background: #1B365D;
-      color: #FFFFFF;
-      text-align: left;
-      padding: 7px 10px;
-      font-weight: 600;
-    }
-    .mock-table td {
-      padding: 7px 10px;
-      border-top: 1px solid #1E2B3E;
-      color: #CBD5E1;
-    }
-    .mock-cell-red { background: rgba(239, 68, 68, 0.16); color: #FCA5A5 !important; font-weight: 600; }
-    .mock-cell-warn { background: rgba(245, 158, 11, 0.16); color: #FCD34D !important; font-weight: 600; }
-    .mock-cell-ok { color: #6EE7B7 !important; font-weight: 600; }
-    .mock-footer-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 11.8px;
-      color: #94A3B8;
-      border-top: 1px solid #233044;
-      padding-top: 10px;
-    }
-
-    /* =====================================================================
-       Sections General
-       ===================================================================== */
-    .section { padding: 72px 0; }
-    .section-alt { background: #FFFFFF; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
-    .section-head { text-align: center; max-width: 720px; margin: 0 auto 40px; }
-    .eyebrow {
+    .typing-dot {
       display: inline-block;
-      font-size: 11.5px;
-      font-weight: 700;
-      letter-spacing: 0.07em;
-      text-transform: uppercase;
-      color: var(--blue-600);
-      background: var(--blue-50);
-      border: 1px solid #CFE3FA;
-      padding: 4px 11px;
-      border-radius: 999px;
-      margin-bottom: 12px;
+      width: 6px;
+      height: 6px;
+      border-radius: 9999px;
+      background: #60A5FA;
+      animation: chatTyping 1.1s infinite ease-in-out;
     }
-    .section-head h2 {
-      font-size: clamp(24px, 3.2vw, 34px);
-      font-weight: 800;
-      letter-spacing: -0.028em;
-      color: var(--navy-950);
-      line-height: 1.22;
-      margin-bottom: 10px;
+    .typing-dot:nth-child(2) { animation-delay: 0.16s; }
+    .typing-dot:nth-child(3) { animation-delay: 0.32s; }
+    @keyframes chatPulse {
+      0% { transform: scale(1); opacity: 0.55; }
+      100% { transform: scale(1.42); opacity: 0; }
     }
-    .section-head p { color: var(--secondary); font-size: 15px; }
-
-    /* =====================================================================
-       What's New in v1.8 Spotlight Banner
-       ===================================================================== */
-    .v18-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 16px;
+    .chat-pulse-ring {
+      animation: chatPulse 2.2s ease-out infinite;
     }
-    .v18-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 20px;
-      box-shadow: var(--shadow-sm);
-      transition: transform 0.16s, border-color 0.16s, box-shadow 0.16s;
+    @keyframes hdKenBurns {
+      0% { transform: scale(1); }
+      100% { transform: scale(1.06); }
     }
-    .v18-card:hover {
-      transform: translateY(-2px);
-      border-color: #93C5FD;
-      box-shadow: var(--shadow-md);
+    .hd-kenburns {
+      animation: hdKenBurns 8s ease-in-out infinite alternate;
+      transform-origin: center center;
     }
-    .badge-new {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      font-size: 10.8px;
-      font-weight: 700;
-      padding: 2px 8px;
-      border-radius: 6px;
-      background: var(--navy-800);
-      color: #FFFFFF;
-      margin-bottom: 10px;
+    @keyframes aiScanSweep {
+      0% { top: -12%; opacity: 0; }
+      15% { opacity: 0.95; }
+      85% { opacity: 0.95; }
+      100% { top: 108%; opacity: 0; }
     }
-    .badge-role {
-      font-size: 10.8px;
-      font-weight: 600;
-      padding: 2px 8px;
-      border-radius: 6px;
-      background: var(--surface-soft);
-      color: var(--secondary);
-      margin-left: 4px;
-    }
-    .v18-card h3 { font-size: 15.5px; color: var(--navy-950); margin-bottom: 6px; font-weight: 700; }
-    .v18-card p { font-size: 13.4px; color: var(--secondary); line-height: 1.55; }
-
-    /* =====================================================================
-       Interactive Role Tabs (Accounting / HR / General Office)
-       ===================================================================== */
-    .role-tabs {
-      display: flex;
-      justify-content: center;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin-bottom: 28px;
-    }
-    .role-tab-btn {
-      padding: 12px 22px;
-      border-radius: 10px;
-      border: 1.5px solid var(--border-strong);
-      background: var(--surface);
-      color: var(--secondary);
-      font-size: 14.5px;
-      font-weight: 700;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 9px;
-      font-family: inherit;
-      transition: all 0.16s ease;
-    }
-    .role-tab-btn:hover { border-color: var(--navy-800); color: var(--navy-900); }
-    .role-tab-btn.active {
-      background: var(--navy-900);
-      border-color: var(--navy-900);
-      color: #FFFFFF;
-      box-shadow: 0 8px 20px rgba(15, 41, 74, 0.22);
-    }
-    .role-pane { display: none; animation: fadeIn 0.22s ease; }
-    .role-pane.active { display: block; }
-
-    .feat-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 18px;
-    }
-    .feat-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 22px;
-      box-shadow: var(--shadow-sm);
-      display: flex;
-      flex-direction: column;
-      gap: 9px;
-    }
-    .feat-icon-row { display: flex; align-items: center; justify-content: space-between; }
-    .ms-ico { width: 32px; height: 32px; flex-shrink: 0; }
-    .feat-tag {
-      font-size: 10.8px;
-      font-weight: 700;
-      padding: 3px 8px;
-      border-radius: 6px;
-      background: var(--blue-50);
-      color: var(--navy-800);
-      border: 1px solid #D3E4FA;
-    }
-    .feat-tag.hot {
-      background: var(--emerald-50);
-      color: var(--emerald-700);
-      border-color: var(--emerald-border);
-    }
-    .feat-card h3 { font-size: 16px; color: var(--navy-950); font-weight: 700; line-height: 1.32; }
-    .feat-card p { font-size: 13.5px; color: var(--secondary); line-height: 1.58; }
-
-    /* =====================================================================
-       ROI Comparison Table
-       ===================================================================== */
-    .cmp-box {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      overflow: hidden;
-      box-shadow: var(--shadow-md);
-    }
-    .cmp-table { width: 100%; border-collapse: collapse; font-size: 14px; }
-    .cmp-table th, .cmp-table td {
-      padding: 15px 18px;
-      text-align: left;
-      border-bottom: 1px solid var(--border);
-    }
-    .cmp-table th { background: var(--surface-soft); font-weight: 700; color: var(--navy-900); }
-    .cmp-table th.col-so { background: var(--navy-900); color: #FFFFFF; }
-    .cmp-table td.col-so { background: #F0F7FF; font-weight: 600; color: var(--navy-950); }
-    .cmp-table tr:last-child td { border-bottom: none; }
-    .chk-yes { color: var(--emerald-600); font-weight: 800; }
-    .chk-no { color: #94A3B8; }
-    .chk-bad { color: var(--red-600); font-weight: 600; }
-
-    /* =====================================================================
-       Security & Offline Architecture Pillars
-       ===================================================================== */
-    .sec-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 16px;
-    }
-    .sec-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 20px;
-      box-shadow: var(--shadow-sm);
-    }
-    .sec-num {
-      width: 34px;
-      height: 34px;
-      border-radius: 9px;
-      background: var(--navy-900);
-      color: #FFFFFF;
-      display: grid;
-      place-items: center;
-      font-weight: 800;
-      font-size: 14px;
-      margin-bottom: 12px;
-    }
-    .sec-card h3 { font-size: 15px; color: var(--navy-950); margin-bottom: 6px; font-weight: 700; }
-    .sec-card p { font-size: 13px; color: var(--secondary); line-height: 1.55; }
-
-    /* =====================================================================
-       Pricing Section
-       ===================================================================== */
-    .price-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 22px;
-      align-items: stretch;
-    }
-    .price-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 28px 26px;
-      box-shadow: var(--shadow-sm);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      position: relative;
-    }
-    .price-card.featured {
-      border: 2px solid var(--navy-800);
-      box-shadow: var(--shadow-lg);
-      transform: translateY(-4px);
-    }
-    .pop-ribbon {
+    .ai-scanline {
       position: absolute;
-      top: -13px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: linear-gradient(90deg, var(--navy-800), var(--blue-600));
-      color: #FFFFFF;
-      font-size: 11px;
-      font-weight: 700;
-      padding: 4px 14px;
-      border-radius: 999px;
-      letter-spacing: 0.04em;
-      white-space: nowrap;
-    }
-    .price-tag {
-      display: inline-block;
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.05em;
-      color: var(--navy-800);
-      background: var(--blue-50);
-      border: 1px solid #CFE3FA;
-      padding: 3px 9px;
-      border-radius: 6px;
-      margin-bottom: 12px;
-    }
-    .price-card h3 { font-size: 19px; color: var(--navy-950); font-weight: 800; }
-    .price-amount {
-      font-size: 34px;
-      font-weight: 800;
-      color: var(--navy-900);
-      letter-spacing: -0.03em;
-      margin: 12px 0 4px;
-    }
-    .price-amount span { font-size: 13px; font-weight: 500; color: var(--muted); }
-    .price-note { font-size: 12.5px; color: var(--muted); margin-bottom: 16px; }
-    .feat-list {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      margin: 16px 0 24px;
-      font-size: 13.5px;
-      color: var(--secondary);
-    }
-    .feat-list li { display: flex; align-items: flex-start; gap: 8px; }
-    .feat-list li::before {
-      content: "✓";
-      color: var(--emerald-600);
-      font-weight: 800;
-      flex-shrink: 0;
-    }
-
-    /* =====================================================================
-       FAQ Accordion
-       ===================================================================== */
-    .faq-list {
-      max-width: 820px;
-      margin: 0 auto;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-    .faq-item {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      overflow: hidden;
-    }
-    .faq-q {
-      width: 100%;
-      background: transparent;
-      border: none;
-      padding: 16px 20px;
-      text-align: left;
-      font-size: 14.8px;
-      font-weight: 700;
-      color: var(--navy-950);
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      font-family: inherit;
-    }
-    .faq-q:hover { background: var(--bg); }
-    .faq-chev { font-size: 16px; color: var(--muted); transition: transform 0.2s; }
-    .faq-item.open .faq-chev { transform: rotate(180deg); color: var(--navy-800); }
-    .faq-a {
-      display: none;
-      padding: 0 20px 16px;
-      font-size: 13.8px;
-      color: var(--secondary);
-      line-height: 1.65;
-      border-top: 1px solid #F1F5F9;
-      padding-top: 12px;
-    }
-    .faq-item.open .faq-a { display: block; }
-
-    /* =====================================================================
-       Final CTA & Footer
-       ===================================================================== */
-    .cta-banner {
-      background: linear-gradient(135deg, var(--navy-950) 0%, var(--navy-800) 60%, #1F4E79 100%);
-      border-radius: 20px;
-      padding: 46px 32px;
-      text-align: center;
-      color: #FFFFFF;
-      box-shadow: var(--shadow-lg);
-    }
-    .cta-banner h2 {
-      font-size: clamp(22px, 3vw, 32px);
-      font-weight: 800;
-      letter-spacing: -0.025em;
-      margin-bottom: 10px;
-    }
-    .cta-banner p {
-      color: #CBD5E1;
-      font-size: 15px;
-      max-width: 620px;
-      margin: 0 auto 26px;
-    }
-    .cta-btns { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
-    .cta-sub-meta { margin-top: 16px; font-size: 12.2px; color: #94A3B8; }
-
-    footer {
-      border-top: 1px solid var(--border);
-      padding: 30px 0;
-      margin-top: 56px;
-      font-size: 13px;
-      color: var(--muted);
-    }
-    .foot-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-
-    /* =====================================================================
-       Responsive
-       ===================================================================== */
-    @media (max-width: 960px) {
-      .proof-strip, .sec-grid { grid-template-columns: repeat(2, 1fr); }
-      .v18-grid, .feat-grid, .price-grid { grid-template-columns: 1fr; }
-      .price-card.featured { transform: none; }
-      .mock-body { grid-template-columns: 1fr; }
-      .mock-sidebar { flex-direction: row; overflow-x: auto; border-right: none; border-bottom: 1px solid #233044; }
-      .mock-nav-btn { width: auto; white-space: nowrap; }
-      .nav-links { display: none; }
-    }
-    @media (max-width: 600px) {
-      .proof-strip, .sec-grid { grid-template-columns: 1fr; }
-      .hero-wrap { padding: 44px 0 48px; }
-      .cmp-table { font-size: 12.5px; }
-      .cmp-table th, .cmp-table td { padding: 10px 10px; }
-      .zalo-dock { right: 14px; bottom: 14px; }
-      .zalo-card { width: calc(100vw - 28px); right: 0; }
-      .zalo-fab-label { display: none; }
-    }
-
-    /* =====================================================================
-       Floating Zalo Contact Widget (Commercial Vietnamese Website Standard)
-       ===================================================================== */
-    .zalo-dock {
-      position: fixed;
-      right: 22px;
-      bottom: 22px;
-      z-index: 90;
-      display: flex;
-      flex-direction: column;
-      align-items: flex-end;
-      gap: 12px;
-    }
-    .zalo-fab-row {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-    .zalo-fab-label {
-      background: #FFFFFF;
-      color: var(--navy-950);
-      border: 1px solid var(--border-strong);
-      border-radius: 999px;
-      padding: 8px 14px;
-      font-size: 13px;
-      font-weight: 700;
-      box-shadow: 0 8px 24px rgba(15, 41, 74, 0.16);
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      transition: transform 0.16s ease, border-color 0.16s ease;
-    }
-    .zalo-fab-label:hover {
-      transform: translateY(-1px);
-      border-color: #0068FF;
-      color: #0068FF;
-    }
-    .zalo-online-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: #10B981;
-      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.22);
-      flex-shrink: 0;
-    }
-    .zalo-fab {
-      position: relative;
-      width: 58px;
-      height: 58px;
-      border-radius: 50%;
-      border: none;
-      background: linear-gradient(135deg, #007BFF, #005CE6);
-      color: #FFFFFF;
-      cursor: pointer;
-      display: grid;
-      place-items: center;
-      box-shadow: 0 10px 26px rgba(0, 104, 255, 0.38);
-      transition: transform 0.18s ease, box-shadow 0.18s ease;
-    }
-    .zalo-fab:hover {
-      transform: scale(1.06);
-      box-shadow: 0 14px 32px rgba(0, 104, 255, 0.48);
-    }
-    .zalo-fab::before {
-      content: "";
-      position: absolute;
-      inset: -6px;
-      border-radius: 50%;
-      border: 2px solid rgba(0, 104, 255, 0.45);
-      animation: zaloPulse 2.4s ease-out infinite;
+      left: 0;
+      right: 0;
+      height: 5px;
+      background: linear-gradient(90deg, transparent, #60A5FA, #3B82F6, #60A5FA, transparent);
+      box-shadow: 0 0 24px 6px rgba(59, 130, 246, 0.7);
       pointer-events: none;
-    }
-    @keyframes zaloPulse {
-      0% { transform: scale(0.92); opacity: 0.85; }
-      70% { transform: scale(1.24); opacity: 0; }
-      100% { transform: scale(1.24); opacity: 0; }
-    }
-    .zalo-fab-badge {
-      position: absolute;
-      top: -2px;
-      right: -2px;
-      width: 18px;
-      height: 18px;
-      border-radius: 50%;
-      background: #EF4444;
-      color: #FFFFFF;
-      font-size: 10.5px;
-      font-weight: 800;
-      display: grid;
-      place-items: center;
-      border: 2px solid #FFFFFF;
-    }
-
-    .zalo-card {
-      width: 332px;
-      background: #FFFFFF;
-      border: 1px solid var(--border-strong);
-      border-radius: 16px;
-      box-shadow: 0 22px 54px -10px rgba(15, 41, 74, 0.28);
-      overflow: hidden;
-      display: none;
-      animation: zaloSlideUp 0.2s ease;
-    }
-    .zalo-card.open { display: block; }
-    @keyframes zaloSlideUp {
-      from { opacity: 0; transform: translateY(10px) scale(0.98); }
-      to { opacity: 1; transform: translateY(0) scale(1); }
-    }
-    .zalo-card-head {
-      background: linear-gradient(135deg, #0068FF, #004EC2);
-      color: #FFFFFF;
-      padding: 14px 16px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-    .zalo-head-info { display: flex; align-items: center; gap: 10px; }
-    .zalo-head-avatar {
-      width: 36px;
-      height: 36px;
-      border-radius: 10px;
-      background: #FFFFFF;
-      padding: 3px;
-      flex-shrink: 0;
-    }
-    .zalo-head-title { font-size: 14px; font-weight: 800; line-height: 1.25; }
-    .zalo-head-sub {
-      font-size: 11.5px;
-      color: rgba(255, 255, 255, 0.88);
-      display: flex;
-      align-items: center;
-      gap: 5px;
-      margin-top: 2px;
-    }
-    .zalo-close-btn {
-      width: 28px;
-      height: 28px;
-      border-radius: 8px;
-      border: none;
-      background: rgba(255, 255, 255, 0.16);
-      color: #FFFFFF;
-      font-size: 14px;
-      font-weight: 700;
-      cursor: pointer;
-      display: grid;
-      place-items: center;
-    }
-    .zalo-close-btn:hover { background: rgba(255, 255, 255, 0.28); }
-    .zalo-card-body {
-      padding: 14px 15px 15px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-    .zalo-bubble {
-      background: #F1F5F9;
-      border: 1px solid #E2E8F0;
-      border-radius: 10px;
-      padding: 10px 12px;
-      font-size: 12.6px;
-      color: var(--text);
-      line-height: 1.5;
-    }
-    .zalo-quick-lbl {
-      font-size: 11.2px;
-      font-weight: 700;
-      color: var(--muted);
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-    }
-    .zalo-quick-list { display: flex; flex-direction: column; gap: 6px; }
-    .zalo-quick-btn {
-      width: 100%;
-      text-align: left;
-      background: #F8FAFC;
-      border: 1px solid #CBD5E1;
-      border-radius: 9px;
-      padding: 8px 11px;
-      font-size: 12.6px;
-      font-weight: 600;
-      color: var(--navy-900);
-      cursor: pointer;
-      font-family: inherit;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      transition: all 0.14s ease;
-    }
-    .zalo-quick-btn:hover, .zalo-quick-btn.highlight {
-      border-color: #0068FF;
-      background: #EFF6FF;
-      color: #0052CC;
-    }
-    .zalo-open-btn {
-      width: 100%;
-      background: linear-gradient(135deg, #0068FF, #0052CC);
-      color: #FFFFFF;
-      border: none;
-      border-radius: 10px;
-      padding: 11px 14px;
-      font-size: 13.8px;
-      font-weight: 700;
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      box-shadow: 0 6px 16px rgba(0, 104, 255, 0.28);
-      transition: filter 0.15s ease;
-    }
-    .zalo-open-btn:hover { filter: brightness(1.06); }
-    .zalo-sub-actions {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-    }
-    .zalo-mini-btn {
-      background: #FFFFFF;
-      border: 1px solid var(--border-strong);
-      border-radius: 8px;
-      padding: 7px 10px;
-      font-size: 12.2px;
-      font-weight: 600;
-      color: var(--navy-900);
-      text-decoration: none;
-      cursor: pointer;
-      font-family: inherit;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-    }
-    .zalo-mini-btn:hover { border-color: #0068FF; color: #0068FF; background: #F0F7FF; }
-
-    .zalo-toast {
-      position: fixed;
-      left: 50%;
-      bottom: 24px;
-      transform: translateX(-50%) translateY(20px);
-      background: var(--navy-950);
-      color: #FFFFFF;
-      padding: 10px 18px;
-      border-radius: 999px;
-      font-size: 13px;
-      font-weight: 600;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.28);
       opacity: 0;
-      pointer-events: none;
-      transition: all 0.22s ease;
-      z-index: 120;
+      z-index: 10;
     }
-    .zalo-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+    .ai-scanline.scanning {
+      animation: aiScanSweep 1.15s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes hubDashFlow {
+      0% { stroke-dashoffset: 36; }
+      100% { stroke-dashoffset: 0; }
+    }
+    .hub-pulse-line {
+      stroke-dasharray: 5 7;
+      animation: hubDashFlow 1.4s linear infinite;
+    }
+    .demo-stage {
+      transition: opacity 0.24s ease, transform 0.24s ease;
+    }
+    .demo-stage.switching {
+      opacity: 0.25;
+      transform: scale(0.985);
+    }
+    .magnetic-btn {
+      transition: transform 0.18s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+    }
+    @keyframes packetFlow {
+      0% { stroke-dashoffset: 48; }
+      100% { stroke-dashoffset: 0; }
+    }
+    .flow-dash {
+      stroke-dasharray: 6 6;
+      animation: packetFlow 1.6s linear infinite;
+    }
+    details summary::-webkit-details-marker { display: none; }
+    @media (prefers-reduced-motion: reduce) {
+      .hero-win { transform: none !important; }
+      .flow-dash, .typing-dot, .chat-pulse-ring, .hd-kenburns, .ai-scanline, .hub-pulse-line { animation: none !important; }
+      .magnetic-btn { transform: none !important; }
+    }
   </style>
 </head>
-<body>
-<a id="dl-float" href="https://github.com/Stellar-Office/stellar-office.github.io/releases/latest/download/StellarOffice_Setup_Offline.exe" style="position:fixed;right:18px;bottom:18px;z-index:9999;background:#38BDF8;color:#0B1F3A;font:700 16px Inter,Segoe UI,sans-serif;padding:14px 22px;border-radius:999px;box-shadow:0 8px 24px rgba(0,0,0,.35);text-decoration:none">⬇ Tải StellarOffice (Windows)</a>
+<body class="min-h-screen antialiased selection:bg-electric/30 selection:text-ink">
 
-  <!-- Sticky Navigation -->
-  <header>
-    <div class="wrap nav">
-      <a href="#" class="brand">
-        <img src="logo.png" alt="StellarOffice Logo" />
+  <!-- Fixed 3D Cosmic Network Background -->
+  <canvas id="cosmic-canvas" class="fixed inset-0 z-0 pointer-events-none opacity-80"></canvas>
+
+  <!-- 1. Sticky Glass Navbar -->
+  <header class="glass-nav sticky top-0 z-40 border-b border-line">
+    <div class="mx-auto flex h-14 max-w-6xl items-center justify-between px-4 sm:px-6">
+      <a href="#" class="flex items-center gap-2.5 text-ink font-bold text-base tracking-tight">
+        <img src="logo.png" alt="StellarOffice Logo" class="h-7 w-7 rounded-lg border border-line" />
         <span>StellarOffice</span>
-        <span class="ver-pill">v1.9 Mới nhất</span>
       </a>
-      <nav class="nav-links">
-        <a href="#v18-new">Điểm mới v1.9</a>
-        <a href="#roles">Theo phòng ban</a>
-        <a href="#compare">So sánh chi phí</a>
-        <a href="#security">Bảo mật Offline</a>
-        <a href="#pricing">Bảng giá</a>
-        <a href="#faq">Hỏi đáp</a>
+
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-muted">
+        <a href="#demo" class="nav-link hover:text-ink transition">Tính năng</a>
+        <a href="#security" class="nav-link hover:text-ink transition">Bảo mật</a>
+        <a href="#install" class="nav-link hover:text-ink transition">Tải về</a>
+        <a href="#faq" class="nav-link hover:text-ink transition">Hỏi đáp</a>
       </nav>
-      <div class="nav-actions">
-        <a href="#contact" class="btn btn-outline btn-sm">Dùng thử 0đ</a>
-        <a href="#pricing" class="btn btn-primary btn-sm">Mua Pro — 199k</a>
+
+      <div class="hidden md:flex items-center">
+        <a href="https://github.com/Stellar-Office/stellar-office.github.io/releases/latest/download/StellarOffice_Setup_Offline.exe" class="magnetic-btn rounded-lg bg-gradient-to-r from-electric to-electric2 px-4 py-1.5 text-xs font-bold text-white shadow-lg shadow-blue-500/25 hover:brightness-110">
+          Tải miễn phí
+        </a>
       </div>
+
+      <button id="menu-btn" type="button" aria-label="Mở menu" class="md:hidden rounded-lg border border-line p-1.5 text-ink">
+        <i data-lucide="menu" class="h-5 w-5"></i>
+      </button>
+    </div>
+
+    <div id="mobile-menu" class="hidden md:hidden border-t border-line bg-bg0 px-4 py-3 space-y-2 text-sm text-muted">
+      <a href="#demo" class="nav-link block py-1 hover:text-ink">Tính năng</a>
+      <a href="#security" class="nav-link block py-1 hover:text-ink">Bảo mật</a>
+      <a href="#install" class="nav-link block py-1 hover:text-ink">Tải về</a>
+      <a href="#faq" class="nav-link block py-1 hover:text-ink">Hỏi đáp</a>
+      <a href="https://github.com/Stellar-Office/stellar-office.github.io/releases/latest/download/StellarOffice_Setup_Offline.exe" class="mt-2 block rounded-lg bg-gradient-to-r from-electric to-electric2 px-4 py-2 text-center font-bold text-white">⬇ Tải miễn phí cho Windows</a>
     </div>
   </header>
 
-  <!-- Hero Section -->
-  <section class="hero-wrap">
-    <div class="wrap hero">
-      <div class="hero-inner">
-        <div class="trust-pill">
-          <span class="trust-dot"></span>
-          <span>Phiên bản v1.9 · Xử lý Offline trên Windows · Không gửi tài liệu ra ngoài</span>
-        </div>
-        <h1>
-          Thay Thế 5 Phần Mềm Văn Phòng Rời Rạc Bằng <span class="hl">1 Bộ Công Cụ Offline Duy Nhất</span>
-        </h1>
-        <p class="hero-sub">
-          Thiết kế chuyên biệt cho <strong>Kế toán · Nhân sự (HR) · Hành chính &amp; Pháp chế</strong> tại Việt Nam:
-          chuẩn hóa sao kê ngân hàng &amp; đối chiếu hóa đơn, chuyển PDF giữ nguyên bố cục &amp; logo, đọc Hóa đơn XML TT78, phân tích tuổi nợ công nợ, tổng hợp chấm công tính lương,
-          công cụ PDF chuẩn văn phòng và che dữ liệu mật an toàn khi dùng ChatGPT / Gemini.
-        </p>
-        <div class="hero-cta">
-          <a href="#pricing" class="btn btn-primary">Sở hữu bản Pro trọn đời — 199.000đ</a>
-          <a href="#roles" class="btn btn-outline">Khám phá tính năng theo phòng ban ↓</a>
-        </div>
-      </div>
-
-      <!-- 4 Concrete Proof Metrics -->
-      <div class="proof-strip">
-        <div class="proof-item">
-          <strong>38+ Công cụ</strong>
-          <span>PDF · XML · Excel/CSV · HR · AI</span>
-        </div>
-        <div class="proof-item">
-          <strong>Offline tại máy</strong>
-          <span>Dữ liệu mật không bao giờ rời máy</span>
-        </div>
-        <div class="proof-item">
-          <strong>0đ / Tháng</strong>
-          <span>Thanh toán 1 lần, dùng trọn đời</span>
-        </div>
-        <div class="proof-item">
-          <strong>MISA &amp; Ngân hàng</strong>
-          <span>Đọc thẳng file .xlsx &amp; .csv thực tế</span>
-        </div>
-      </div>
-
-      <!-- Interactive App Showcase Mockup -->
-      <div class="app-mockup" aria-label="Xem trước giao diện StellarOffice v1.9">
-        <div class="mock-titlebar">
-          <div class="mock-tb-left">
-            <img src="logo.png" alt="Icon" />
-            <span>StellarOffice v1.9 — Trung tâm Xử lý &amp; Bảo mật Văn phòng Offline</span>
-          </div>
-          <div class="mock-tb-pills">
-            <span class="mock-badge-ok">✓ Offline tại máy tại máy</span>
-          </div>
-        </div>
-        <div class="mock-body">
-          <div class="mock-sidebar" role="tablist">
-            <button type="button" class="mock-nav-btn active" data-mock="acc">
-              <span>Kế toán &amp; Thuế</span>
-              <span class="mock-nav-tag">v1.9</span>
-            </button>
-            <button type="button" class="mock-nav-btn" data-mock="hr">
-              <span>Nhân sự &amp; Chấm công</span>
-              <span class="mock-nav-tag">v1.8</span>
-            </button>
-            <button type="button" class="mock-nav-btn" data-mock="pdf">
-              <span>PDF Studio (17 tool)</span>
-              <span class="mock-nav-tag">Acrobat</span>
-            </button>
-            <button type="button" class="mock-nav-btn" data-mock="diff">
-              <span>So sánh HĐ &amp; AI Mật</span>
-              <span class="mock-nav-tag">An toàn</span>
-            </button>
+  <main class="relative z-10 overflow-x-clip">
+    <!-- 2. Hero Section -->
+    <section id="hero-section" class="py-12 lg:py-16 overflow-x-clip">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        <div class="lg:col-span-5 space-y-5">
+          <div class="inline-flex items-center gap-2 rounded-full border border-line bg-surface/80 px-3 py-1 text-xs font-medium text-muted">
+            <span>🇻🇳 Thiết kế cho văn phòng Việt Nam · All-in-one ·</span>
+            <span class="font-semibold text-softgold">Offline</span>
           </div>
 
-          <div class="mock-stage">
-            <!-- Mockup 1: Accounting -->
-            <div class="mock-stage-pane active" id="mock-acc">
-              <div class="mock-kicker">Kế toán Công nợ &amp; Hóa đơn Điện tử TT78</div>
-              <h3>Phân tích Tuổi nợ 5 mốc chuẩn MISA + Đọc hàng loạt XML/ZIP</h3>
-              <p>Tự bỏ qua dòng tiêu đề công ty trong file xuất từ MISA/Ngân hàng (.xlsx &amp; .csv), chia 5 mốc tuổi nợ có sẵn <code>=SUM()</code>, tô đỏ nợ xấu &gt; 90 ngày và tạo thẻ VietQR 24/7 đòi nợ Offline.</p>
-              <table class="mock-table">
-                <thead>
-                  <tr><th>Khách hàng</th><th>Trong hạn</th><th>1–30 ngày</th><th>31–60 ngày</th><th>Nợ xấu &gt; 90 ngày</th><th>Tổng nợ</th></tr>
-                </thead>
-                <tbody>
-                  <tr><td>Công ty TNHH Bình Minh</td><td>12.000.000</td><td>0</td><td>0</td><td>0</td><td class="mock-cell-ok">12.000.000</td></tr>
-                  <tr><td>CTCP Thương mại An Phát</td><td>0</td><td class="mock-cell-warn">24.500.000</td><td class="mock-cell-warn">18.000.000</td><td>0</td><td>42.500.000</td></tr>
-                  <tr><td>Công ty CP Nam Việt</td><td>0</td><td>0</td><td>0</td><td class="mock-cell-red">68.000.000</td><td class="mock-cell-red">68.000.000</td></tr>
-                </tbody>
-              </table>
+          <h1 class="hero-h1 text-3xl sm:text-4xl lg:text-[42px] font-extrabold leading-[1.16] tracking-tight text-ink" data-splitting>
+            Tất cả việc văn phòng,<br />
+            <span class="gradient-char text-electric2">trong một ứng dụng</span>
+          </h1>
+
+          <p class="text-sm sm:text-base text-muted leading-relaxed">
+            Hóa đơn XML, sao kê ngân hàng, PDF scan, Excel, lương, báo giá, hợp đồng — 8 module chạy ngay trên Windows, file không rời máy.
+          </p>
+
+          <div class="flex flex-wrap items-start gap-3 pt-1">
+            <div>
+              <a href="https://github.com/Stellar-Office/stellar-office.github.io/releases/latest/download/StellarOffice_Setup_Offline.exe" class="magnetic-btn inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-electric to-electric2 px-5 py-3 text-sm font-bold text-white shadow-lg shadow-blue-500/25 hover:brightness-110">
+                ⬇ Tải miễn phí cho Windows
+              </a>
+              <p class="mt-1.5 text-[11px] text-muted">200 MB · v3.0 · Windows 10/11 64-bit</p>
             </div>
 
-            <!-- Mockup 2: HR -->
-            <div class="mock-stage-pane" id="mock-hr">
-              <div class="mock-kicker">Nhân sự &amp; Tiền lương 1-Click</div>
-              <h3>Tổng hợp Chấm công tháng + Tính Lương Gross ↔ Net + Tách Phiếu lương khóa CCCD</h3>
-              <p>Nhận diện cả bảng chấm công ký hiệu ngày 1..31 (X, X/2, P, KL, OT) lẫn file máy vân tay (Giờ vào/ra), tính BHXH &amp; thuế TNCN 7 bậc, tách từng phiếu lương PDF khóa mật khẩu riêng theo CCCD.</p>
-              <table class="mock-table">
-                <thead>
-                  <tr><th>Mã NV</th><th>Họ và tên</th><th>Công TT</th><th>Phép</th><th>Đi muộn</th><th>OT (giờ)</th><th>Cảnh báo HR</th></tr>
-                </thead>
-                <tbody>
-                  <tr><td>NV001</td><td>Nguyễn Thị Lan Anh</td><td>22.0</td><td>1.0</td><td>0</td><td>2.0</td><td class="mock-cell-ok">Có tăng ca OT</td></tr>
-                  <tr><td>NV002</td><td>Trần Minh Quân</td><td>21.5</td><td>1.5</td><td>1</td><td>0.0</td><td class="mock-cell-ok">Đạt chuẩn</td></tr>
-                  <tr><td>NV003</td><td>Lê Thu Hà</td><td>20.0</td><td>0.0</td><td class="mock-cell-warn">4 lần</td><td>0.0</td><td class="mock-cell-warn">Cần nhắc đi muộn</td></tr>
-                </tbody>
-              </table>
-            </div>
-
-            <!-- Mockup 3: PDF Studio -->
-            <div class="mock-stage-pane" id="mock-pdf">
-              <div class="mock-kicker">PDF Studio chuẩn Acrobat — 17 công cụ Offline</div>
-              <h3>Word / Excel → PDF A4 vừa khít 1 chiều · Xóa trang trắng scan 2 mặt · Ký tay &amp; Đóng dấu</h3>
-              <p>Chuyển bảng Excel nhiều cột tự xoay A4 Ngang không bao giờ bị cắt lẻ cột sang trang khác; tự xóa trang trắng thừa sau khi scan 2 mặt giữ nguyên độ nét gốc; ký chuột tách nền trắng &amp; đóng dấu đỏ.</p>
-              <table class="mock-table">
-                <thead>
-                  <tr><th>Nghiệp vụ PDF hàng ngày</th><th>Kết quả StellarOffice v1.8</th><th>Tốc độ</th></tr>
-                </thead>
-                <tbody>
-                  <tr><td>PDF hóa đơn / báo giá → Excel &amp; Word</td><td class="mock-cell-ok">Giữ nguyên bố cục, logo, con dấu &amp; kiểm đếm ký tự tự động</td><td>&lt; 2 giây</td></tr>
-                  <tr><td>Excel 10 cột → PDF gửi khách hàng</td><td class="mock-cell-ok">Tự xoay A4 Ngang vừa khít 1 trang, lặp tiêu đề</td><td>&lt; 1 giây</td></tr>
-                  <tr><td>PDF scan 2 mặt (40 trang, 14 trang trắng)</td><td class="mock-cell-ok">Tự xóa sạch 14 trang trắng, giữ nét nguyên bản</td><td>1.8 giây</td></tr>
-                </tbody>
-              </table>
-            </div>
-
-            <!-- Mockup 4: Contract Diff & AI Shield -->
-            <div class="mock-stage-pane" id="mock-diff">
-              <div class="mock-kicker">Pháp chế &amp; Bảo mật dữ liệu AI</div>
-              <h3>So sánh Hợp đồng lọc rủi ro Tiền/Ngày/% + Hỏi ChatGPT không lộ thông tin mật</h3>
-              <p>Tự lọc nhanh chỉ hiện các điều khoản đối tác vừa sửa hoặc đổi Số tiền / Ngày / %; ẩn sạch Tên công ty, MST, CCCD, Số tiền trước khi hỏi ChatGPT / Gemini rồi khôi phục lại tên thật chỉ trong 1 click.</p>
-              <table class="mock-table">
-                <thead>
-                  <tr><th>Điều khoản phát hiện khác biệt</th><th>Bản gốc (A)</th><th>Bản đối tác gửi lại (B)</th><th>Mức độ</th></tr>
-                </thead>
-                <tbody>
-                  <tr><td>Điều 4. Giá trị hợp đồng</td><td>450.000.000 VNĐ</td><td class="mock-cell-red">485.000.000 VNĐ</td><td class="mock-cell-red">RỦI RO TIỀN</td></tr>
-                  <tr><td>Điều 6. Thời hạn thanh toán</td><td>Trong vòng 15 ngày</td><td class="mock-cell-warn">Trong vòng 45 ngày</td><td class="mock-cell-warn">RỦI RO NGÀY</td></tr>
-                  <tr><td>Điều 8. Phạt chậm giao hàng</td><td>0.5% / tuần</td><td class="mock-cell-warn">2.0% / tuần</td><td class="mock-cell-warn">RỦI RO TỶ LỆ %</td></tr>
-                </tbody>
-              </table>
-            </div>
-
-            <div class="mock-footer-bar">
-              <span>Bấm các mục bên trái để xem mô phỏng trực tiếp giao diện v1.8</span>
-              <span>Cài đặt 1 file duy nhất (Windows 10/11 · Không cần quyền Admin)</span>
-            </div>
+            <a href="#demo" class="nav-link magnetic-btn inline-flex items-center gap-2 rounded-xl border border-line bg-surface/70 px-5 py-3 text-sm font-semibold text-ink hover:border-electric2">
+              Xem app hoạt động
+            </a>
           </div>
         </div>
-      </div>
-    </div>
-  </section>
 
-  <!-- What's New in v1.8 Spotlight -->
-  <section id="v18-new" class="section">
-    <div class="wrap">
-      <div class="section-head">
-        <span class="eyebrow">Cập nhật lớn tháng này</span>
-        <h2>Nâng Cấp Đắt Giá Mới Nhất Trên StellarOffice v1.9</h2>
-        <p>Tập trung đúng những thao tác tốn thời gian nhất mỗi ngày của Kế toán, HR và nhân viên văn phòng.</p>
-      </div>
-      <div class="v18-grid">
-        <div class="v18-card">
-          <div><span class="badge-new">MỚI v2.0</span><span class="badge-role">Mọi bộ phận</span></div>
-          <h3>Gõ "Bạn muốn làm gì?" — tìm đúng công cụ trong 1 giây</h3>
-          <p>Nhấn <code>Ctrl+K</code>, gõ có dấu hay không dấu ("tach pdf", "phieu luong", "bao gia"), Enter là mở đúng công cụ. Trang chủ lọc theo bộ phận (Kế toán, Nhân sự, Hành chính, Mua hàng, Kinh doanh, Giám đốc). Thả bất kỳ file nào vào trang chủ: app tự nhận ra hóa đơn XML, sao kê, bảng lương, chấm công, PDF scan… và gợi ý công cụ.</p>
-        </div>
-        <div class="v18-card">
-          <div><span class="badge-new">MỚI v2.0</span><span class="badge-role">Kinh doanh · Mua hàng</span></div>
-          <h3>Tạo báo giá &amp; So sánh báo giá nhà cung cấp</h3>
-          <p>Chọn hàng từ bảng giá Excel → báo giá PDF + Excel có chiết khấu, VAT 0/5/8/10%, số tiền bằng chữ, mã VietQR, số báo giá tự tăng. Thả 2–5 báo giá NCC (Excel hoặc PDF có bảng) → bảng so sánh tô xanh chỗ rẻ nhất, dòng ghép chưa chắc tô vàng, tính số tiền tiết kiệm. <em>Đã thử trên mẫu tự tạo.</em></p>
-        </div>
-        <div class="v18-card">
-          <div><span class="badge-new">MỚI v2.0</span><span class="badge-role">Nhân sự · Hành chính · Giám đốc</span></div>
-          <h3>Nhắc mốc nhân sự · Công văn NĐ30 · Báo cáo 1 trang</h3>
-          <p>Từ danh sách nhân viên: lọc người sắp hết thử việc, hết hạn HĐLĐ, sinh nhật, tròn năm thâm niên trong 30/60/90 ngày + file lịch nhập Outlook. Soạn Công văn, Quyết định, Thông báo đúng thể thức Nghị định 30/2020 kèm sổ công văn đi/đến. Từ 1 file Excel ra báo cáo 1 trang PDF: tổng, so tháng trước, top 5, xu hướng.</p>
-        </div>
-        <div class="v18-card">
-          <div><span class="badge-new">v1.9</span><span class="badge-role">Kế toán</span></div>
-          <h3>Sao kê ngân hàng → Excel &amp; Đối chiếu thanh toán</h3>
-          <p>Đọc sao kê PDF text, PDF scan (tô vàng ô tin cậy thấp), XLSX, XLS, CSV, ZIP; tự tách MST, Số HĐ, Đối tác, kiểm tra lệch số dư &amp; trùng lặp, và đối chiếu khớp với Bảng kê hóa đơn (kể cả file xuất từ tab XML). <em>Đã thử trên mẫu tự tạo; ngân hàng có bố cục lạ vui lòng gửi mẫu.</em></p>
-        </div>
-        <div class="v18-card">
-          <div><span class="badge-new">v1.8</span><span class="badge-role">Kế toán &amp; HR</span></div>
-          <h3>Đọc thẳng file MISA &amp; bảng tính (.xlsx / .csv)</h3>
-          <p>Tự động bỏ qua các dòng tên công ty, MST, tiêu đề báo cáo nằm phía trên bảng và đọc chuẩn cả file <code>.csv</code> tiếng Việt dấu <code>,</code> hoặc <code>;</code> — không cần mở Excel xóa tay.</p>
-        </div>
-        <div class="v18-card">
-          <div><span class="badge-new">MỚI v1.8</span><span class="badge-role">Kế toán</span></div>
-          <h3>Phân tích Tuổi nợ Công nợ (5 mốc chuẩn MISA)</h3>
-          <p>Chia tự động mọi hóa đơn theo 5 mốc <em>Trong hạn · 1–30 · 31–60 · 61–90 · &gt;90 ngày</em>, xuất 2 sheet Excel có công thức <code>=SUM()</code>, tỷ lệ <code>% Quá hạn</code> và tô đỏ nợ xấu.</p>
-        </div>
-        <div class="v18-card">
-          <div><span class="badge-new">MỚI v1.8</span><span class="badge-role">Nhân sự HR</span></div>
-          <h3>Tổng hợp Bảng Chấm công (Ký hiệu &amp; Vân tay)</h3>
-          <p>Đọc cả bảng ký hiệu ngày 1..31 (<code>X</code>, <code>X/2</code>, <code>P</code>, <code>KL</code>, <code>M</code>, <code>OT2</code>) lẫn file máy vân tay (<code>Giờ vào / Giờ ra</code>), tự cộng công hưởng lương và cảnh báo đi muộn &ge; 3 lần.</p>
-        </div>
-        <div class="v18-card">
-          <div><span class="badge-new">MỚI v1.8</span><span class="badge-role">Nhân sự &amp; HC</span></div>
-          <h3>Trộn Hợp đồng Word — Gộp 1 file sẵn in 1 lượt</h3>
-          <p>Bên cạnh tách file <code>.ZIP</code> từng nhân sự, v1.8 thêm chế độ gộp toàn bộ hợp đồng/quyết định vào <strong>1 file Word duy nhất tự ngắt trang</strong> để bấm <code>Ctrl+P</code> in hàng loạt 1 lần.</p>
-        </div>
-        <div class="v18-card">
-          <div><span class="badge-new">MỚI v1.8</span><span class="badge-role">Văn phòng</span></div>
-          <h3>Word / Excel → PDF A4 vừa khít &amp; Xóa trang trắng</h3>
-          <p>Xuất Excel nhiều cột sang PDF A4 Ngang vừa khít 1 trang (không bao giờ bị cắt lẻ cột) và tự động xóa sạch các trang trắng thừa khi scan 2 mặt mà vẫn giữ nguyên độ nét gốc.</p>
-        </div>
-        <div class="v18-card">
-          <div><span class="badge-new">MỚI v1.8</span><span class="badge-role">Pháp chế &amp; Sales</span></div>
-          <h3>Bộ lọc nhanh rủi ro trên So sánh Hợp đồng</h3>
-          <p>Hợp đồng dài 30 trang cũng soát xong trong 10 giây nhờ 3 nút lọc tức thì: <strong>Tất cả</strong> · <strong>Chỉ chỗ bị sửa</strong> · <strong>Chỉ cảnh báo rủi ro (Tiền / Ngày / % / MST)</strong>.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Interactive Persona / Department Features -->
-  <section id="roles" class="section section-alt">
-    <div class="wrap">
-      <div class="section-head">
-        <span class="eyebrow">Trọn bộ 38+ tính năng thực chiến</span>
-        <h2>Bạn Làm Bộ Phận Nào? Xem Ngay Việc StellarOffice Làm Thay Bạn</h2>
-        <p>Mỗi công cụ được thiết kế thuần tiếng Việt, ẩn toàn bộ thao tác kỹ thuật phức tạp — mở lên là dùng ngay.</p>
-      </div>
-
-      <div class="role-tabs" role="tablist">
-        <button type="button" class="role-tab-btn active" data-role="accounting">
-          <svg width="20" height="20" viewBox="0 0 32 32"><rect x="9" y="4" width="19" height="24" rx="2" fill="#185C37"/><rect x="9" y="4" width="19" height="6" rx="2" fill="#21A366"/><rect x="3" y="8" width="15" height="16" rx="2" fill="#107C41"/><path d="M7.3 12.2h2.2l1.2 2.4 1.2-2.4h2.1l-2.1 3.8 2.2 3.8h-2.2l-1.3-2.5-1.3 2.5H7.2l2.2-3.8-2.1-3.8z" fill="#fff"/></svg>
-          <span>Kế toán &amp; Thuế</span>
-        </button>
-        <button type="button" class="role-tab-btn" data-role="hr">
-          <svg width="20" height="20" viewBox="0 0 32 32"><rect x="9" y="4" width="19" height="6" rx="1.5" fill="#41A5EE"/><rect x="9" y="10" width="19" height="6" fill="#2B7CD3"/><rect x="9" y="16" width="19" height="6" fill="#185ABD"/><rect x="9" y="22" width="19" height="6" rx="1.5" fill="#103F91"/><rect x="3" y="8" width="15" height="16" rx="2" fill="#185ABD"/><path d="M6.3 12.4h1.7l1.0 4.6 1.2-4.6h1.5l1.2 4.6 1.0-4.6h1.7l-1.8 7.2h-1.6l-1.2-4.4-1.2 4.4H8.2l-1.9-7.2z" fill="#fff"/></svg>
-          <span>Nhân sự (HR) &amp; Tiền lương</span>
-        </button>
-        <button type="button" class="role-tab-btn" data-role="office">
-          <svg width="20" height="20" viewBox="0 0 32 32"><path d="M7 4h12l6 6v18a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z" fill="#8C2332"/><path d="M19 4v6h6l-6-6z" fill="#D96B78"/><rect x="6.5" y="16" width="19" height="7" rx="1.5" fill="#B91C1C"/><text x="16" y="21.2" text-anchor="middle" fill="#fff" font-size="6.4" font-weight="700" font-family="Segoe UI,sans-serif">PDF</text></svg>
-          <span>Văn phòng · PDF · Pháp chế &amp; AI</span>
-        </button>
-      </div>
-
-      <!-- ROLE 1: ACCOUNTING -->
-      <div class="role-pane active" id="role-accounting">
-        <div class="feat-grid">
-          <div class="feat-card">
-            <div class="feat-icon-row">
-              <svg class="ms-ico" viewBox="0 0 32 32"><rect x="9" y="4" width="19" height="24" rx="2" fill="#185C37"/><rect x="9" y="4" width="19" height="6" rx="2" fill="#21A366"/><rect x="3" y="8" width="15" height="16" rx="2" fill="#107C41"/><path d="M7.3 12.2h2.2l1.2 2.4 1.2-2.4h2.1l-2.1 3.8 2.2 3.8h-2.2l-1.3-2.5-1.3 2.5H7.2l2.2-3.8-2.1-3.8z" fill="#fff"/></svg>
-              <span class="feat-tag hot">MỚI v1.9</span>
+        <div class="lg:col-span-7 relative flex justify-center lg:justify-end">
+          <div class="pointer-events-none absolute -inset-6 rounded-full" style="background: radial-gradient(circle, rgba(59,130,246,0.22) 0%, transparent 65%);"></div>
+          <div id="hero-app-win" class="hero-win relative w-full max-w-[640px] rounded-2xl border border-line bg-surface overflow-hidden">
+            <div class="flex items-center justify-between border-b border-line bg-bg1 px-4 py-2.5">
+              <div class="flex items-center gap-1.5">
+                <span class="h-2.5 w-2.5 rounded-full bg-slate-600"></span>
+                <span class="h-2.5 w-2.5 rounded-full bg-slate-600"></span>
+                <span class="h-2.5 w-2.5 rounded-full bg-slate-600"></span>
+              </div>
+              <span class="text-[11px] font-medium text-muted">StellarOffice v3.0 — Desktop Offline</span>
+              <span class="text-[10px] font-semibold text-softgold">Offline</span>
             </div>
-            <h3>Sao kê ngân hàng → Excel &amp; Đối chiếu Hóa đơn</h3>
-            <p>Đọc hàng loạt sao kê PDF / Scan / XLSX / XLS / CSV / ZIP ra 1 sheet <code>Sao kê</code>, tự kiểm số dư &amp; giao dịch trùng, đối chiếu Bảng kê hóa đơn ra <code>Đối chiếu</code> &amp; <code>Tiền chưa rõ</code> (bản dùng thử giới hạn 30 giao dịch &amp; 5 dòng Đối chiếu). <em>Đã thử trên mẫu tự tạo; ngân hàng có bố cục lạ vui lòng gửi mẫu.</em></p>
-          </div>
-
-          <div class="feat-card">
-            <div class="feat-icon-row">
-              <svg class="ms-ico" viewBox="0 0 32 32"><path d="M7 4h12l6 6v18a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z" fill="#1F4E79"/><path d="M19 4v6h6l-6-6z" fill="#41A5EE"/><path d="M12.5 15l-3 3 3 3M19.5 15l3 3-3 3M17.2 14l-2.4 8" fill="none" stroke="#99E0FF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              <span class="feat-tag hot">Chuẩn TT78 / NĐ123</span>
-            </div>
-            <h3>Tổng hợp Hóa đơn Điện tử XML / ZIP</h3>
-            <p>Kéo cả thư mục hàng trăm file XML/ZIP xuất Excel 3 sheet + mẫu <strong>HTKK / MISA</strong>, kiểm tra chữ ký số điện tử, in bản thể hiện PDF, tự tô vàng hóa đơn lệch số/trùng và <strong>cảnh báo hóa đơn tiền mặt &ge; 5 triệu</strong> có rủi ro thuế GTGT.</p>
-          </div>
-
-          <div class="feat-card">
-            <div class="feat-icon-row">
-              <svg class="ms-ico" viewBox="0 0 32 32"><rect x="9" y="4" width="19" height="24" rx="2" fill="#185C37"/><rect x="9" y="4" width="19" height="6" rx="2" fill="#21A366"/><rect x="3" y="8" width="15" height="16" rx="2" fill="#107C41"/><path d="M7.3 12.2h2.2l1.2 2.4 1.2-2.4h2.1l-2.1 3.8 2.2 3.8h-2.2l-1.3-2.5-1.3 2.5H7.2l2.2-3.8-2.1-3.8z" fill="#fff"/></svg>
-              <span class="feat-tag hot">MỚI v1.8</span>
-            </div>
-            <h3>Phân tích Tuổi nợ Công nợ (AR/AP 5 mốc)</h3>
-            <p>Đọc bảng công nợ (.xlsx / .csv), tự phân chia 5 nhóm tuổi nợ chuẩn kế toán <em>Trong hạn, 1–30, 31–60, 61–90, &gt;90 ngày</em>. Xuất 2 sheet <code>Tong_Hop_Tuoi_No</code> và <code>Chi_Tiet_Qua_Han</code> có sẵn công thức <code>=SUM</code> &amp; <code>% Quá hạn</code>.</p>
-          </div>
-
-          <div class="feat-card">
-            <div class="feat-icon-row">
-              <svg class="ms-ico" viewBox="0 0 32 32"><rect x="4" y="4" width="24" height="24" rx="5" fill="#1B365D"/><rect x="8" y="8" width="6" height="6" rx="1" fill="#fff"/><rect x="18" y="8" width="6" height="6" rx="1" fill="#fff"/><rect x="8" y="18" width="6" height="6" rx="1" fill="#fff"/><rect x="18" y="18" width="3" height="3" fill="#38BDF8"/><rect x="21" y="21" width="3" height="3" fill="#38BDF8"/></svg>
-              <span class="feat-tag hot">NAPAS 247 Offline</span>
-            </div>
-            <h3>Tạo thẻ VietQR 24/7 &amp; Giấy Đề nghị Thanh toán</h3>
-            <p>Hỗ trợ 24 ngân hàng VN, tạo mã VietQR chuẩn EMVCo <strong>hoàn toàn không cần mạng</strong> để gửi Zalo, hoặc nhập bảng công nợ để in hàng loạt Giấy Đề nghị Thanh toán A4 kèm mã QR điền sẵn số tiền &amp; nội dung từng khách.</p>
-          </div>
-
-          <div class="feat-card">
-            <div class="feat-icon-row">
-              <svg class="ms-ico" viewBox="0 0 32 32"><rect x="9" y="4" width="19" height="24" rx="2" fill="#185C37"/><rect x="9" y="4" width="19" height="6" rx="2" fill="#21A366"/><rect x="3" y="8" width="15" height="16" rx="2" fill="#107C41"/><path d="M7.3 12.2h2.2l1.2 2.4 1.2-2.4h2.1l-2.1 3.8 2.2 3.8h-2.2l-1.3-2.5-1.3 2.5H7.2l2.2-3.8-2.1-3.8z" fill="#fff"/></svg>
-              <span class="feat-tag">Kiểm soát rủi ro</span>
-            </div>
-            <h3>Soát lỗi bảng Excel trước khi nộp sếp (1-Click)</h3>
-            <p>Tự động quét mọi sheet tìm lỗi <code>#REF!</code>, <code>#DIV/0!</code>, <code>#VALUE!</code>, số tiền vô tình lưu dạng chữ làm sai <code>=SUM()</code>, ô tiền bị bỏ trống &amp; dòng trùng lặp — xuất sheet Báo cáo kèm tô màu đúng tọa độ ô lỗi.</p>
-          </div>
-
-          <div class="feat-card">
-            <div class="feat-icon-row">
-              <svg class="ms-ico" viewBox="0 0 32 32"><path d="M7 4h12l6 6v18a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z" fill="#8C2332"/><path d="M19 4v6h6l-6-6z" fill="#D96B78"/><rect x="6.5" y="16" width="19" height="7" rx="1.5" fill="#B91C1C"/><text x="16" y="21.2" text-anchor="middle" fill="#fff" font-size="6.4" font-weight="700" font-family="Segoe UI,sans-serif">PDF</text></svg>
-              <span class="feat-tag">Chuẩn TT200</span>
-            </div>
-            <h3>In hàng loạt Phiếu Thu/Chi &amp; Đổi số ra chữ</h3>
-            <p>Nhập sổ quỹ thu/chi để in hàng loạt <strong>Phiếu Thu (Mẫu 01-TT)</strong> &amp; <strong>Phiếu Chi (Mẫu 02-TT)</strong> chuẩn Thông tư 200 (2 phiếu/trang A4 gọn gàng), kèm công cụ đổi số tiền sang chữ tiếng Việt 1-Click để copy nhanh.</p>
-          </div>
-
-          <div class="feat-card">
-            <div class="feat-icon-row">
-              <svg class="ms-ico" viewBox="0 0 32 32"><rect x="9" y="4" width="19" height="24" rx="2" fill="#185C37"/><rect x="9" y="4" width="19" height="6" rx="2" fill="#21A366"/><rect x="3" y="8" width="15" height="16" rx="2" fill="#107C41"/><path d="M7.3 12.2h2.2l1.2 2.4 1.2-2.4h2.1l-2.1 3.8 2.2 3.8h-2.2l-1.3-2.5-1.3 2.5H7.2l2.2-3.8-2.1-3.8z" fill="#fff"/></svg>
-              <span class="feat-tag">Thay VLOOKUP &amp; Pivot</span>
-            </div>
-            <h3>Đối chiếu 2 bảng · Gộp file/sheet · Pivot 1-Click</h3>
-            <p>So khớp Bảng kê với Sao kê ngân hàng không cần viết hàm VLOOKUP, gộp nhiều file hoặc 12 sheet thành 1 bảng tổng, tách file theo từng khách hàng (`.ZIP`) và tổng hợp doanh thu + tỷ trọng `%` chỉ bằng 1 click.</p>
+            <img src="img/hd/tong_quan.webp" width="2880" height="1800" decoding="async" alt="Giao diện phần mềm StellarOffice v3.0 chạy offline trên Windows" fetchpriority="high" class="w-full h-auto block" />
           </div>
         </div>
       </div>
 
-      <!-- ROLE 2: HR -->
-      <div class="role-pane" id="role-hr">
-        <div class="feat-grid">
-          <div class="feat-card">
-            <div class="feat-icon-row">
-              <svg class="ms-ico" viewBox="0 0 32 32"><rect x="9" y="4" width="19" height="24" rx="2" fill="#185C37"/><rect x="9" y="4" width="19" height="6" rx="2" fill="#21A366"/><rect x="3" y="8" width="15" height="16" rx="2" fill="#107C41"/><path d="M7.3 12.2h2.2l1.2 2.4 1.2-2.4h2.1l-2.1 3.8 2.2 3.8h-2.2l-1.3-2.5-1.3 2.5H7.2l2.2-3.8-2.1-3.8z" fill="#fff"/></svg>
-              <span class="feat-tag hot">MỚI v1.8</span>
-            </div>
-            <h3>Tổng hợp Bảng Chấm công tháng (2 trong 1)</h3>
-            <p>Tự nhận diện cả <strong>Bảng ký hiệu ngày 1..31</strong> (<code>X</code>, <code>X/2</code>, <code>P</code>, <code>KL</code>, <code>L</code>, <code>CT</code>, <code>M</code>, <code>OT2</code>) lẫn <strong>File máy vân tay</strong> (<code>Giờ vào / Giờ ra</code>). Tự tính tổng công hưởng lương, giờ OT và tô vàng nhân sự đi muộn &ge; 3 buổi.</p>
-          </div>
-
-          <div class="feat-card">
-            <div class="feat-icon-row">
-              <svg class="ms-ico" viewBox="0 0 32 32"><path d="M7 4h12l6 6v18a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z" fill="#8C2332"/><path d="M19 4v6h6l-6-6z" fill="#D96B78"/><rect x="6.5" y="16" width="19" height="7" rx="1.5" fill="#B91C1C"/><text x="16" y="21.2" text-anchor="middle" fill="#fff" font-size="6.4" font-weight="700" font-family="Segoe UI,sans-serif">PDF</text></svg>
-              <span class="feat-tag hot">Khóa mật khẩu từng người</span>
-            </div>
-            <h3>Tách hàng loạt Phiếu lương PDF có khóa</h3>
-            <p>Từ 1 bảng lương Excel duy nhất, tự động tách thành từng file Phiếu lương PDF trang nhã cho mỗi nhân viên — <strong>tự khóa mật khẩu mở từng file bằng chính số CCCD hoặc Mã NV</strong> để gửi Zalo/Email không sợ xem nhầm.</p>
-          </div>
-
-          <div class="feat-card">
-            <div class="feat-icon-row">
-              <svg class="ms-ico" viewBox="0 0 32 32"><rect x="9" y="4" width="19" height="6" rx="1.5" fill="#41A5EE"/><rect x="9" y="10" width="19" height="6" fill="#2B7CD3"/><rect x="9" y="16" width="19" height="6" fill="#185ABD"/><rect x="9" y="22" width="19" height="6" rx="1.5" fill="#103F91"/><rect x="3" y="8" width="15" height="16" rx="2" fill="#185ABD"/><path d="M6.3 12.4h1.7l1.0 4.6 1.2-4.6h1.5l1.2 4.6 1.0-4.6h1.7l-1.8 7.2h-1.6l-1.2-4.4-1.2 4.4H8.2l-1.9-7.2z" fill="#fff"/></svg>
-              <span class="feat-tag hot">MỚI v1.8 — In 1 lượt</span>
-            </div>
-            <h3>Trộn Hợp đồng &amp; Quyết định Word hàng loạt</h3>
-            <p>Tự điền danh sách Excel/CSV vào mẫu Word có <code>{{HoTen}}</code>, <code>{{CCCD}}</code>, <code>{{ThucLinh}}</code>. Chọn xuất từng file riêng (<code>.ZIP</code>) hoặc <strong>gộp 1 file Word tự ngắt trang</strong> để in hàng trăm bản chỉ với 1 lệnh <code>Ctrl+P</code>.</p>
-          </div>
-
-          <div class="feat-card">
-            <div class="feat-icon-row">
-              <svg class="ms-ico" viewBox="0 0 32 32"><rect x="9" y="4" width="19" height="24" rx="2" fill="#185C37"/><rect x="9" y="4" width="19" height="6" rx="2" fill="#21A366"/><rect x="3" y="8" width="15" height="16" rx="2" fill="#107C41"/><path d="M7.3 12.2h2.2l1.2 2.4 1.2-2.4h2.1l-2.1 3.8 2.2 3.8h-2.2l-1.3-2.5-1.3 2.5H7.2l2.2-3.8-2.1-3.8z" fill="#fff"/></svg>
-              <span class="feat-tag">Chuẩn luật lao động VN</span>
-            </div>
-            <h3>Tính Lương Gross ↔ Net &amp; Thuế TNCN 7 bậc</h3>
-            <p>Tính nhanh 1 nhân sự khi deal lương hoặc tính hàng loạt cả công ty từ Excel: tự trừ BHXH/BHYT/BHTN (đúng mức trần 4 vùng), giảm trừ gia cảnh, thuế TNCN 7 bậc và tính tổng chi phí doanh nghiệp.</p>
-          </div>
-
-          <div class="feat-card">
-            <div class="feat-icon-row">
-              <svg class="ms-ico" viewBox="0 0 32 32"><rect x="9" y="4" width="19" height="24" rx="2" fill="#185C37"/><rect x="9" y="4" width="19" height="6" rx="2" fill="#21A366"/><rect x="3" y="8" width="15" height="16" rx="2" fill="#107C41"/><path d="M7.3 12.2h2.2l1.2 2.4 1.2-2.4h2.1l-2.1 3.8 2.2 3.8h-2.2l-1.3-2.5-1.3 2.5H7.2l2.2-3.8-2.1-3.8z" fill="#fff"/></svg>
-              <span class="feat-tag">Chuẩn hóa dữ liệu HR</span>
-            </div>
-            <h3>Làm sạch Danh sách &amp; Tách cột Họ đệm / Tên</h3>
-            <p>Tự động viết hoa đúng tên tiếng Việt (<em>"nguyễn thị hoa" → "Nguyễn Thị Hoa"</em>), khôi phục số 0 đầu SĐT bị Excel xóa mất, lọc dòng trùng sang sheet phụ và tách sẵn 2 cột <strong>Họ đệm</strong> + <strong>Tên</strong> để sắp xếp A–Z.</p>
-          </div>
-
-          <div class="feat-card">
-            <div class="feat-icon-row">
-              <svg class="ms-ico" viewBox="0 0 32 32"><rect x="4" y="4" width="24" height="24" rx="5" fill="#1B365D"/><path d="M10 12h12M10 16h12M10 20h8" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>
-              <span class="feat-tag">Tặng sẵn trong app</span>
-            </div>
-            <h3>Bộ 5 File Mẫu Thử Sẵn Dùng 1-Click</h3>
-            <p>Bấm 1 nút ngay trong phần mềm để tải bộ 5 file mẫu chuẩn: Bảng lương, Hợp đồng Word, Sổ quỹ Thu/Chi, Bảng chấm công &amp; Công nợ — giúp nhân sự mới thao tác thành thạo ngay trong 2 phút.</p>
-          </div>
+      <!-- 3. Dải tin cậy -->
+      <div class="mx-auto max-w-6xl px-4 sm:px-6 mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+        <div class="glass-panel rounded-xl px-4 py-3 flex items-center gap-3">
+          <i data-lucide="hard-drive" class="h-4 w-4 text-electric2 shrink-0"></i>
+          <span class="text-xs font-medium text-ink">Không upload file — xử lý 100% trên máy</span>
+        </div>
+        <div class="glass-panel rounded-xl px-4 py-3 flex items-center gap-3">
+          <i data-lucide="scan-text" class="h-4 w-4 text-electric2 shrink-0"></i>
+          <span class="text-xs font-medium text-ink">OCR tiếng Việt có dấu</span>
+        </div>
+        <div class="glass-panel rounded-xl px-4 py-3 flex items-center gap-3">
+          <i data-lucide="file-check-2" class="h-4 w-4 text-electric2 shrink-0"></i>
+          <span class="text-xs font-medium text-ink">Chuẩn nghiệp vụ VN: XML TT78, VietQR, NĐ30</span>
+        </div>
+        <div class="glass-panel rounded-xl px-4 py-3 flex items-center gap-3">
+          <i data-lucide="sparkles" class="h-4 w-4 text-electric2 shrink-0"></i>
+          <span class="text-xs font-medium text-ink">Dùng thử đầy đủ tính năng</span>
         </div>
       </div>
+    </section>
 
-      <!-- ROLE 3: GENERAL OFFICE, PDF & LEGAL -->
-      <div class="role-pane" id="role-office">
-        <div class="feat-grid">
-          <div class="feat-card">
-            <div class="feat-icon-row">
-              <svg class="ms-ico" viewBox="0 0 32 32"><rect x="9" y="4" width="19" height="24" rx="2" fill="#185C37"/><rect x="9" y="4" width="19" height="6" rx="2" fill="#21A366"/><rect x="3" y="8" width="15" height="16" rx="2" fill="#107C41"/><path d="M7.3 12.2h2.2l1.2 2.4 1.2-2.4h2.1l-2.1 3.8 2.2 3.8h-2.2l-1.3-2.5-1.3 2.5H7.2l2.2-3.8-2.1-3.8z" fill="#fff"/></svg>
-              <span class="feat-tag hot">Giữ bố cục &amp; Logo</span>
+    <!-- 3.5 HUB: Một app thay cho cả bộ công cụ (id="hub") -->
+    <section id="hub" class="gsap-reveal py-12 border-t border-line bg-bg0/70">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6 space-y-8">
+        <div class="text-center max-w-2xl mx-auto">
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-ink tracking-tight">Một app thay cho cả bộ công cụ</h2>
+          <p class="mt-2 text-sm text-muted">8 module nghiệp vụ văn phòng Việt Nam kết nối tập trung tại một ứng dụng offline.</p>
+        </div>
+
+        <!-- Desktop Circular Orbit Hub -->
+        <div class="hidden md:block relative mx-auto w-[680px] h-[440px]">
+          <svg class="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 680 440" aria-hidden="true">
+            <circle cx="340" cy="220" r="175" fill="none" stroke="#1E293B" stroke-width="1" stroke-dasharray="4 6" />
+            <g stroke="#3B82F6" stroke-width="1.4" opacity="0.55">
+              <line x1="340" y1="45" x2="340" y2="220" class="hub-pulse-line" />
+              <line x1="472" y1="90" x2="340" y2="220" class="hub-pulse-line" />
+              <line x1="530" y1="220" x2="340" y2="220" class="hub-pulse-line" />
+              <line x1="472" y1="350" x2="340" y2="220" class="hub-pulse-line" />
+              <line x1="340" y1="395" x2="340" y2="220" class="hub-pulse-line" />
+              <line x1="208" y1="350" x2="340" y2="220" class="hub-pulse-line" />
+              <line x1="150" y1="220" x2="340" y2="220" class="hub-pulse-line" />
+              <line x1="208" y1="90" x2="340" y2="220" class="hub-pulse-line" />
+            </g>
+          </svg>
+
+          <!-- Center Logo -->
+          <div class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-10 flex flex-col items-center">
+            <div class="rounded-2xl border border-electric/60 bg-surface p-3 shadow-2xl shadow-blue-500/30">
+              <img src="logo.png" alt="StellarOffice Hub" class="h-14 w-14 rounded-xl" />
             </div>
-            <h3>Chuyển PDF (cả bản scan) → Excel &amp; Word</h3>
-            <p>Tái tạo chính xác bảng biểu, ô gộp, font, logo công ty, mã QR &amp; con dấu đỏ khi xuất Excel/Word. Có thêm chế độ <strong>Bảng thẳng cột</strong> không gộp ô để dễ tính toán công thức và OCR tiếng Việt Offline tại máy.</p>
+            <span class="mt-1.5 text-[11px] font-bold text-ink">StellarOffice</span>
           </div>
 
-          <div class="feat-card">
-            <div class="feat-icon-row">
-              <svg class="ms-ico" viewBox="0 0 32 32"><path d="M7 4h12l6 6v18a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z" fill="#8C2332"/><path d="M19 4v6h6l-6-6z" fill="#D96B78"/><rect x="6.5" y="16" width="19" height="7" rx="1.5" fill="#B91C1C"/><text x="16" y="21.2" text-anchor="middle" fill="#fff" font-size="6.4" font-weight="700" font-family="Segoe UI,sans-serif">PDF</text></svg>
-              <span class="feat-tag hot">MỚI v1.8</span>
-            </div>
-            <h3>Word / Excel / CSV → PDF A4 &amp; Xóa trang trắng</h3>
-            <p>Chuyển Word, Excel, CSV thành PDF A4 gọn gàng ngay cả khi không mở Office (bảng Excel rộng tự xoay A4 Ngang, không bao giờ cắt lẻ cột). Kèm công cụ tự xóa sạch trang trắng thừa từ máy scan 2 mặt.</p>
-          </div>
+          <!-- 8 Orbit Nodes -->
+          <button type="button" data-hub="0" class="hub-node absolute left-1/2 top-1 -translate-x-1/2 z-10 glass-panel rounded-xl px-3 py-2 flex items-center gap-2 text-xs font-semibold text-ink hover:border-electric2 transition">
+            <i data-lucide="file-code-2" class="h-4 w-4 text-electric2"></i><span>Hóa đơn XML</span>
+          </button>
+          <button type="button" data-hub="1" class="hub-node absolute right-8 top-14 z-10 glass-panel rounded-xl px-3 py-2 flex items-center gap-2 text-xs font-semibold text-ink hover:border-electric2 transition">
+            <i data-lucide="landmark" class="h-4 w-4 text-electric2"></i><span>Sao kê</span>
+          </button>
+          <button type="button" data-hub="2" class="hub-node absolute right-2 top-1/2 -translate-y-1/2 z-10 glass-panel rounded-xl px-3 py-2 flex items-center gap-2 text-xs font-semibold text-ink hover:border-electric2 transition">
+            <i data-lucide="file-spreadsheet" class="h-4 w-4 text-electric2"></i><span>PDF OCR</span>
+          </button>
+          <button type="button" data-hub="3" class="hub-node absolute right-8 bottom-14 z-10 glass-panel rounded-xl px-3 py-2 flex items-center gap-2 text-xs font-semibold text-ink hover:border-electric2 transition">
+            <i data-lucide="file-text" class="h-4 w-4 text-electric2"></i><span>PDF Studio</span>
+          </button>
+          <button type="button" data-hub="4" class="hub-node absolute left-1/2 bottom-1 -translate-x-1/2 z-10 glass-panel rounded-xl px-3 py-2 flex items-center gap-2 text-xs font-semibold text-ink hover:border-electric2 transition">
+            <i data-lucide="table-2" class="h-4 w-4 text-electric2"></i><span>Excel Kế toán</span>
+          </button>
+          <button type="button" data-hub="5" class="hub-node absolute left-8 bottom-14 z-10 glass-panel rounded-xl px-3 py-2 flex items-center gap-2 text-xs font-semibold text-ink hover:border-electric2 transition">
+            <i data-lucide="users" class="h-4 w-4 text-electric2"></i><span>Nhân sự</span>
+          </button>
+          <button type="button" data-hub="6" class="hub-node absolute left-2 top-1/2 -translate-y-1/2 z-10 glass-panel rounded-xl px-3 py-2 flex items-center gap-2 text-xs font-semibold text-ink hover:border-electric2 transition">
+            <i data-lucide="qr-code" class="h-4 w-4 text-electric2"></i><span>Báo giá</span>
+          </button>
+          <button type="button" data-hub="7" class="hub-node absolute left-8 top-14 z-10 glass-panel rounded-xl px-3 py-2 flex items-center gap-2 text-xs font-semibold text-ink hover:border-electric2 transition">
+            <i data-lucide="lock" class="h-4 w-4 text-electric2"></i><span>AI kín</span>
+          </button>
+        </div>
 
-          <div class="feat-card">
-            <div class="feat-icon-row">
-              <svg class="ms-ico" viewBox="0 0 32 32"><path d="M7 4h12l6 6v18a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z" fill="#8C2332"/><path d="M19 4v6h6l-6-6z" fill="#D96B78"/><rect x="6.5" y="16" width="19" height="7" rx="1.5" fill="#B91C1C"/><text x="16" y="21.2" text-anchor="middle" fill="#fff" font-size="6.4" font-weight="700" font-family="Segoe UI,sans-serif">PDF</text></svg>
-              <span class="feat-tag">17 Công cụ chuẩn Acrobat</span>
+        <!-- Mobile Hub (logo on top + 2-column grid) -->
+        <div class="md:hidden space-y-4">
+          <div class="flex justify-center">
+            <div class="rounded-2xl border border-electric/60 bg-surface p-2.5 shadow-lg">
+              <img src="logo.png" alt="StellarOffice Hub" class="h-12 w-12 rounded-xl" />
             </div>
-            <h3>Tổ chức trang · Ký tay · Đóng dấu · Đánh số trang</h3>
-            <p>Xem ảnh thu nhỏ từng trang để kéo đổi thứ tự/xoay/xóa; ký trực tiếp bằng chuột hoặc tải ảnh chữ ký (tự tách nền trắng); đóng 7 mẫu dấu đỏ văn phòng; đánh số trang bỏ bìa; gộp/tách/nén nhẹ gửi Zalo/Email &amp; chuẩn hóa khổ A4.</p>
           </div>
-
-          <div class="feat-card">
-            <div class="feat-icon-row">
-              <svg class="ms-ico" viewBox="0 0 32 32"><rect x="9" y="4" width="19" height="6" rx="1.5" fill="#41A5EE"/><rect x="9" y="10" width="19" height="6" fill="#2B7CD3"/><rect x="9" y="16" width="19" height="6" fill="#185ABD"/><rect x="9" y="22" width="19" height="6" rx="1.5" fill="#103F91"/><rect x="3" y="8" width="15" height="16" rx="2" fill="#185ABD"/><path d="M6.3 12.4h1.7l1.0 4.6 1.2-4.6h1.5l1.2 4.6 1.0-4.6h1.7l-1.8 7.2h-1.6l-1.2-4.4-1.2 4.4H8.2l-1.9-7.2z" fill="#fff"/></svg>
-              <span class="feat-tag hot">MỚI v1.8 — Bộ lọc nhanh</span>
-            </div>
-            <h3>So sánh 2 bản Hợp đồng (Word &amp; PDF)</h3>
-            <p>Đối chiếu từng chữ giữa bản gốc và bản đối tác gửi lại, tự báo vàng nếu đổi <strong>Số tiền, Ngày tháng, Tỷ lệ %, MST</strong>. Bấm 1 nút lọc xem ngay <em>Chỉ chỗ bị sửa</em> hoặc <em>Chỉ cảnh báo rủi ro</em> và xuất báo cáo Word.</p>
-          </div>
-
-          <div class="feat-card">
-            <div class="feat-icon-row">
-              <svg class="ms-ico" viewBox="0 0 32 32"><path d="M16 4l10 3.8v7.7c0 6.5-4.3 10.7-10 12.5-5.7-1.8-10-6-10-12.5V7.8L16 4z" fill="#0F294A"/><path d="M11.8 16.2l2.8 2.8 5.8-5.8" fill="none" stroke="#38BDF8" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              <span class="feat-tag">Khiên Zero-Leak</span>
-            </div>
-            <h3>Hỏi ChatGPT / Gemini không lộ thông tin mật</h3>
-            <p>Tự động ẩn Tên công ty, MST, CCCD, SĐT, Email, STK, Số tiền (hỗ trợ nhân hệ số bí mật) + 5 nút <strong>Prompt AI 1-Click</strong>, rồi dán câu trả lời từ AI vào để tự điền lại đầy đủ dữ liệu thật trong 1 giây.</p>
-          </div>
-
-          <div class="feat-card">
-            <div class="feat-icon-row">
-              <svg class="ms-ico" viewBox="0 0 32 32"><rect x="6" y="14" width="20" height="13" rx="3" fill="#B45309"/><path d="M10 14v-3.5a6 6 0 0 1 12 0V14" fill="none" stroke="#B45309" stroke-width="2.5"/><circle cx="16" cy="20.5" r="2" fill="#fff"/></svg>
-              <span class="feat-tag">AES-256 &amp; Redact thật</span>
-            </div>
-            <h3>Bôi đen bảo mật thật · Khóa &amp; Gỡ mật khẩu PDF</h3>
-            <p>Bôi đen vĩnh viễn thông tin mật kèm xóa sạch lớp chữ ẩn bên dưới (không thể copy trộm); quét rủi ro rò rỉ + đặt mật khẩu khóa file AES-256 + dấu chìm; hoặc gỡ mật khẩu các file sao kê ngân hàng của chính bạn.</p>
+          <div class="grid grid-cols-2 gap-2.5">
+            <button type="button" data-hub="0" class="hub-node glass-panel rounded-xl px-3 py-2.5 flex items-center gap-2 text-xs font-semibold text-ink"><i data-lucide="file-code-2" class="h-4 w-4 text-electric2 shrink-0"></i><span>Hóa đơn XML</span></button>
+            <button type="button" data-hub="1" class="hub-node glass-panel rounded-xl px-3 py-2.5 flex items-center gap-2 text-xs font-semibold text-ink"><i data-lucide="landmark" class="h-4 w-4 text-electric2 shrink-0"></i><span>Sao kê</span></button>
+            <button type="button" data-hub="2" class="hub-node glass-panel rounded-xl px-3 py-2.5 flex items-center gap-2 text-xs font-semibold text-ink"><i data-lucide="file-spreadsheet" class="h-4 w-4 text-electric2 shrink-0"></i><span>PDF OCR</span></button>
+            <button type="button" data-hub="3" class="hub-node glass-panel rounded-xl px-3 py-2.5 flex items-center gap-2 text-xs font-semibold text-ink"><i data-lucide="file-text" class="h-4 w-4 text-electric2 shrink-0"></i><span>PDF Studio</span></button>
+            <button type="button" data-hub="4" class="hub-node glass-panel rounded-xl px-3 py-2.5 flex items-center gap-2 text-xs font-semibold text-ink"><i data-lucide="table-2" class="h-4 w-4 text-electric2 shrink-0"></i><span>Excel Kế toán</span></button>
+            <button type="button" data-hub="5" class="hub-node glass-panel rounded-xl px-3 py-2.5 flex items-center gap-2 text-xs font-semibold text-ink"><i data-lucide="users" class="h-4 w-4 text-electric2 shrink-0"></i><span>Nhân sự</span></button>
+            <button type="button" data-hub="6" class="hub-node glass-panel rounded-xl px-3 py-2.5 flex items-center gap-2 text-xs font-semibold text-ink"><i data-lucide="qr-code" class="h-4 w-4 text-electric2 shrink-0"></i><span>Báo giá</span></button>
+            <button type="button" data-hub="7" class="hub-node glass-panel rounded-xl px-3 py-2.5 flex items-center gap-2 text-xs font-semibold text-ink"><i data-lucide="lock" class="h-4 w-4 text-electric2 shrink-0"></i><span>AI kín</span></button>
           </div>
         </div>
-      </div>
-    </div>
-  </section>
 
-  <!-- ROI Comparison Table -->
-  <section id="compare" class="section">
-    <div class="wrap">
-      <div class="section-head">
-        <span class="eyebrow">Bài toán chi phí doanh nghiệp</span>
-        <h2>199.000đ Trọn Đời — Tiết Kiệm Gấp 30 Lần So Với Mua Rời</h2>
-        <p>Thay vì đóng tiền thuê bao hàng tháng hoặc đưa bảng lương, hợp đồng mật lên các trang web online miễn phí đầy rủi ro.</p>
-      </div>
-      <div class="cmp-box">
-        <table class="cmp-table">
-          <thead>
-            <tr>
-              <th>Tiêu chí sử dụng thực tế</th>
-              <th>Web chuyển đổi Online miễn phí</th>
-              <th>Phần mềm PDF &amp; Kế toán rời rạc</th>
-              <th class="col-so">StellarOffice Pro v1.9</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td><strong>Bảo mật bảng lương, hợp đồng, sao kê</strong></td>
-              <td class="chk-bad">✕ Phải tải file lên máy chủ ngoài</td>
-              <td>Tùy phần mềm, thường đồng bộ Cloud</td>
-              <td class="col-so"><span class="chk-yes">✓</span> Offline tại máy ngay trên máy tính</td>
-            </tr>
-            <tr>
-              <td><strong>PDF → Excel/Word giữ logo &amp; OCR tiếng Việt</strong></td>
-              <td class="chk-no">Hay lỗi font, vỡ bảng, giới hạn dung lượng</td>
-              <td>Phải mua riêng (từ 500k+/tháng)</td>
-              <td class="col-so"><span class="chk-yes">✓</span> Giữ bố cục, logo &amp; OCR chuẩn VN</td>
-            </tr>
-            <tr>
-              <td><strong>Hóa đơn XML TT78 · Tuổi nợ · VietQR · Thu/Chi</strong></td>
-              <td class="chk-no">✕ Không có</td>
-              <td>Mua từng tool rời 1–3 triệu/năm</td>
-              <td class="col-so"><span class="chk-yes">✓</span> Tích hợp đủ tất cả trong 1 app</td>
-            </tr>
-            <tr>
-              <td><strong>Chấm công · Tính lương · Tách phiếu lương khóa CCCD</strong></td>
-              <td class="chk-no">✕ Không có</td>
-              <td>Thuê SaaS HR tính tiền theo đầu người</td>
-              <td class="col-so"><span class="chk-yes">✓</span> Có sẵn, không giới hạn nhân sự</td>
-            </tr>
-            <tr>
-              <td><strong>17 Công cụ PDF chuẩn Acrobat &amp; So sánh Hợp đồng</strong></td>
-              <td class="chk-no">Giới hạn 2 file/ngày, gắn watermark</td>
-              <td>Adobe Acrobat Pro ~6.500.000đ / năm</td>
-              <td class="col-so"><span class="chk-yes">✓</span> Không giới hạn trang &amp; số lần dùng</td>
-            </tr>
-            <tr>
-              <td><strong>Chi phí sở hữu</strong></td>
-              <td>Rủi ro rò rỉ dữ liệu công ty</td>
-              <td>~7.000.000đ – 12.000.000đ / năm</td>
-              <td class="col-so" style="font-size:16px; color:#047857;">199.000đ — Thanh toán 1 lần trọn đời</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </div>
-  </section>
-
-  <!-- Security & Architecture Trust -->
-  <section id="security" class="section section-alt">
-    <div class="wrap">
-      <div class="section-head">
-        <span class="eyebrow">Kiến trúc xử lý tại máy — kiểm thử trên 21 tài liệu mẫu</span>
-        <h2>Được Xây Dựng Cho Tài Liệu Tài Chính &amp; Nội Bộ Khắt Khe</h2>
-        <p>Chạy mượt trên laptop văn phòng phổ thông (Windows 10/11, RAM 8GB) mà không cần kết nối mạng hay quyền IT Admin.</p>
-      </div>
-      <div class="sec-grid">
-        <div class="sec-card">
-          <div class="sec-num">1</div>
-          <h3>Xử lý nội bộ tại máy</h3>
-          <p>Rút dây mạng vẫn chuyển PDF, đọc hóa đơn XML, chấm công, tạo VietQR và so sánh hợp đồng bình thường. Không thu thập hay lưu trữ file của bạn ở bất kỳ máy chủ nào.</p>
-        </div>
-        <div class="sec-card">
-          <div class="sec-num">2</div>
-          <h3>Bôi đen thật &amp; Khóa AES-256</h3>
-          <p>Tính năng Bôi đen bảo mật hủy hoàn toàn lớp chữ ẩn phía dưới hình đen; khóa mật khẩu PDF và phiếu lương dùng chuẩn mã hóa mạnh AES-256.</p>
-        </div>
-        <div class="sec-card">
-          <div class="sec-num">3</div>
-          <h3>Bảo vệ chống file XML/ZIP độc hại</h3>
-          <p>Bộ đọc hóa đơn XML tích hợp lớp bảo vệ chống tấn công XXE và Zip bomb, kiểm tra chữ ký số điện tử offline và cách ly file lỗi rõ ràng.</p>
-        </div>
-        <div class="sec-card">
-          <div class="sec-num">4</div>
-          <h3>Cài đặt sạch, nâng cấp giữ nguyên dữ liệu</h3>
-          <p>File cài 1 chạm chuyên nghiệp, không cần quyền Administrator, tự giữ nguyên bản quyền Pro khi nâng cấp bản mới và gỡ cài đặt sạch sẽ.</p>
+        <!-- Dải Chuẩn nghiệp vụ Việt Nam -->
+        <div class="flex flex-wrap items-center justify-center gap-2.5 pt-2">
+          <span class="inline-flex items-center gap-1.5 rounded-full border border-line bg-surface/80 px-3 py-1 text-[11px] font-medium text-ink"><i data-lucide="file-check" class="h-3.5 w-3.5 text-electric2"></i> Hóa đơn điện tử XML TT78</span>
+          <span class="inline-flex items-center gap-1.5 rounded-full border border-line bg-surface/80 px-3 py-1 text-[11px] font-medium text-ink"><i data-lucide="qr-code" class="h-3.5 w-3.5 text-electric2"></i> VietQR</span>
+          <span class="inline-flex items-center gap-1.5 rounded-full border border-line bg-surface/80 px-3 py-1 text-[11px] font-medium text-ink"><i data-lucide="scroll-text" class="h-3.5 w-3.5 text-electric2"></i> Công văn NĐ30</span>
+          <span class="inline-flex items-center gap-1.5 rounded-full border border-line bg-surface/80 px-3 py-1 text-[11px] font-medium text-ink"><i data-lucide="scan-text" class="h-3.5 w-3.5 text-electric2"></i> OCR tiếng Việt có dấu</span>
+          <span class="inline-flex items-center gap-1.5 rounded-full border border-line bg-surface/80 px-3 py-1 text-[11px] font-medium text-ink"><i data-lucide="calculator" class="h-3.5 w-3.5 text-electric2"></i> Lương Gross↔Net</span>
+          <span class="inline-flex items-center gap-1.5 rounded-full border border-line bg-surface/80 px-3 py-1 text-[11px] font-medium text-ink"><i data-lucide="receipt" class="h-3.5 w-3.5 text-electric2"></i> Phiếu thu/chi TT200</span>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- Pricing Section -->
-  <section id="download" class="section" style="text-align:center">
-    <h2>Tải StellarOffice cho Windows</h2>
-    <p>Bản cài đặt đầy đủ, chạy OFFLINE. Dùng thử miễn phí ngay sau khi cài.</p>
-    <p><a href="https://github.com/Stellar-Office/stellar-office.github.io/releases/latest/download/StellarOffice_Setup_Offline.exe" style="display:inline-block;background:#38BDF8;color:#0B1F3A;font-weight:800;padding:16px 34px;border-radius:999px;text-decoration:none">⬇ Tải bản cài đặt (~210 MB)</a></p>
-    <p style="opacity:.75;font-size:14px">Windows 10/11 · Nếu Windows SmartScreen cảnh báo, chọn "More info" → "Run anyway".</p>
-  </section>
-  <section id="pricing" class="section">
-    <div class="wrap">
-      <div class="section-head">
-        <span class="eyebrow">Minh bạch — Không phí ẩn</span>
-        <h2>Thanh Toán Một Lần — Dùng Trọn Đời</h2>
-        <p>Tải bản dùng thử kiểm chứng trực tiếp trên chính file công việc của bạn trước khi quyết định nâng cấp Pro.</p>
-      </div>
-
-      <div class="price-grid">
-        <!-- Tier 1: Trial -->
-        <div class="price-card">
+    <!-- 4. Demo sản phẩm (id="demo" & id="modules") -->
+    <section id="demo" class="gsap-reveal py-12 border-y border-line bg-bg1/65">
+      <div id="modules" class="mx-auto max-w-6xl px-4 sm:px-6 space-y-6">
+        <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-3">
           <div>
-            <span class="price-tag">TRẢI NGHIỆM MIỄN PHÍ</span>
-            <h3>Bản Dùng Thử v1.9</h3>
-            <div class="price-amount">0đ <span>/ dùng thử</span></div>
-            <p class="price-note">Kiểm tra thực tế tốc độ &amp; độ chính xác ngay trên máy bạn.</p>
-            <ul class="feat-list">
-              <li>Chuyển PDF → Excel &amp; Word mẫu (tối đa 3 trang)</li>
-              <li>Tổng hợp hóa đơn XML mẫu (tối đa 10 hóa đơn)</li>
-              <li>Sao kê ngân hàng mẫu (tối đa 30 giao dịch &amp; 5 dòng Đối chiếu)</li>
-              <li>Trải nghiệm đủ 17 công cụ PDF, Trợ lý Excel &amp; HR</li>
-              <li>Tặng sẵn Bộ 5 file mẫu thử Kế toán &amp; Nhân sự</li>
-              <li>Chạy hoàn toàn Offline trên Windows 10/11</li>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-ink tracking-tight">8 Module Nghiệp Vụ Văn Phòng</h2>
+            <p class="mt-1 text-sm text-muted">Chọn từng module để xem video và màn hình xử lý thực tế.</p>
+          </div>
+        </div>
+
+        <!-- 8 Horizontal Pill Tabs -->
+        <div class="flex flex-wrap gap-2" role="tablist" aria-label="8 module StellarOffice">
+          <button type="button" role="tab" data-tab="0" class="demo-tab rounded-full border border-electric bg-electric/15 px-3.5 py-1.5 text-xs font-semibold text-ink transition">Hóa đơn điện tử XML</button>
+          <button type="button" role="tab" data-tab="1" class="demo-tab rounded-full border border-line bg-surface/70 px-3.5 py-1.5 text-xs font-medium text-muted hover:text-ink transition">Sao kê &amp; Đối chiếu</button>
+          <button type="button" role="tab" data-tab="2" class="demo-tab rounded-full border border-line bg-surface/70 px-3.5 py-1.5 text-xs font-medium text-muted hover:text-ink transition">PDF → Excel &amp; Word (OCR)</button>
+          <button type="button" role="tab" data-tab="3" class="demo-tab rounded-full border border-line bg-surface/70 px-3.5 py-1.5 text-xs font-medium text-muted hover:text-ink transition">PDF Studio</button>
+          <button type="button" role="tab" data-tab="4" class="demo-tab rounded-full border border-line bg-surface/70 px-3.5 py-1.5 text-xs font-medium text-muted hover:text-ink transition">Trợ lý Excel Kế toán</button>
+          <button type="button" role="tab" data-tab="5" class="demo-tab rounded-full border border-line bg-surface/70 px-3.5 py-1.5 text-xs font-medium text-muted hover:text-ink transition">Nhân sự &amp; Tiền lương</button>
+          <button type="button" role="tab" data-tab="6" class="demo-tab rounded-full border border-line bg-surface/70 px-3.5 py-1.5 text-xs font-medium text-muted hover:text-ink transition">Văn phòng &amp; Báo giá</button>
+          <button type="button" role="tab" data-tab="7" class="demo-tab rounded-full border border-line bg-surface/70 px-3.5 py-1.5 text-xs font-medium text-muted hover:text-ink transition">Bảo mật &amp; AI kín</button>
+        </div>
+
+        <!-- Autoplay progress bar -->
+        <div class="h-0.5 w-full rounded-full bg-line overflow-hidden">
+          <div id="demo-progress" class="h-full w-0 bg-gradient-to-r from-electric to-electric2"></div>
+        </div>
+
+        <!-- Demo Display (>= 720px wide on desktop) -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-8">
+            <div id="demo-stage" class="demo-stage relative rounded-2xl border border-line bg-bg0 overflow-hidden shadow-2xl">
+              <div class="flex items-center justify-between border-b border-line bg-surface px-4 py-2">
+                <div class="flex items-center gap-1.5">
+                  <span class="h-2.5 w-2.5 rounded-full bg-slate-600"></span>
+                  <span class="h-2.5 w-2.5 rounded-full bg-slate-600"></span>
+                  <span class="h-2.5 w-2.5 rounded-full bg-slate-600"></span>
+                </div>
+                <span id="demo-win-title" class="text-[11px] font-medium text-muted">Hóa đơn điện tử XML</span>
+                <span class="w-8"></span>
+              </div>
+              <div id="demo-media-wrap" class="relative overflow-hidden bg-bg0">
+                <img id="demo-img" src="img/hd/xml.webp" width="2880" height="1800" decoding="async" alt="Demo tính năng StellarOffice" class="hd-kenburns w-full h-auto block" />
+                <div id="demo-scanline" class="ai-scanline"></div>
+                <div id="demo-highlights" class="pointer-events-none absolute inset-0"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-4 space-y-4">
+            <span id="demo-kicker" class="inline-block text-xs font-bold uppercase tracking-wider text-electric2">Module 01</span>
+            <h3 id="demo-title" class="text-2xl font-bold text-ink">Hóa đơn điện tử XML</h3>
+            <ul id="demo-bullets" class="space-y-2.5 text-sm text-muted">
+              <li class="flex items-start gap-2"><i data-lucide="check" class="h-4 w-4 text-electric2 shrink-0 mt-0.5"></i><span>Đọc hàng loạt file XML/ZIP theo Thông tư 78 ra bảng Excel.</span></li>
+              <li class="flex items-start gap-2"><i data-lucide="check" class="h-4 w-4 text-electric2 shrink-0 mt-0.5"></i><span>In hàng loạt bản thể hiện PDF từ file XML gốc.</span></li>
+              <li class="flex items-start gap-2"><i data-lucide="check" class="h-4 w-4 text-electric2 shrink-0 mt-0.5"></i><span>Kiểm tra chữ ký số điện tử ngay trên máy tính.</span></li>
             </ul>
-          </div>
-          <button type="button" class="btn btn-outline" style="width:100%;" data-open-zalo="trial">Nhận link tải dùng thử qua Zalo</button>
-        </div>
-
-        <!-- Tier 2: Pro -->
-        <div class="price-card featured">
-          <div class="pop-ribbon">PHỔ BIẾN NHẤT · TIẾT KIỆM NHẤT</div>
-          <div>
-            <span class="price-tag">CÁ NHÂN · KẾ TOÁN · HR</span>
-            <h3>StellarOffice Pro v1.9</h3>
-            <div class="price-amount">199.000đ <span>/ trọn đời (1 máy)</span></div>
-            <p class="price-note">Mở khóa toàn bộ 38+ công cụ — không gia hạn hàng tháng.</p>
-            <ul class="feat-list">
-              <li><strong>Không giới hạn</strong> trang PDF, số lượng XML/ZIP, giao dịch sao kê &amp; dòng Excel/CSV</li>
-              <li>Đầy đủ Sao kê ngân hàng → Excel + Đối chiếu Hóa đơn (đã thử trên mẫu tự tạo)</li>
-              <li>Đầy đủ 17 công cụ PDF (Ký tay, Đóng dấu, Word/Excel→PDF, Xóa trang trắng)</li>
-              <li>Phân tích Tuổi nợ 5 mốc, VietQR 24/7, Phiếu Thu/Chi TT200 &amp; Soát lỗi Excel</li>
-              <li>Tổng hợp Chấm công, Tính lương Gross↔Net, Tách phiếu lương &amp; Trộn Word in 1 lượt</li>
-              <li>So sánh Hợp đồng lọc rủi ro + Khiên che dữ liệu AI Zero-Leak</li>
-              <li>Hỗ trợ cài đặt &amp; cấp mã kích hoạt nhanh qua Zalo trong 2 phút</li>
-            </ul>
-          </div>
-          <button type="button" class="btn btn-primary" style="width:100%;" data-open-zalo="pro">Mua bản Pro qua Zalo — 199.000đ</button>
-        </div>
-
-        <!-- Tier 3: Team -->
-        <div class="price-card">
-          <div>
-            <span class="price-tag">DOANH NGHIỆP / PHÒNG BAN</span>
-            <h3>Gói Văn Phòng (5 Máy)</h3>
-            <div class="price-amount">790.000đ <span>/ trọn đời (5 máy)</span></div>
-            <p class="price-note">Chỉ 158.000đ/máy — Lý tưởng cho phòng Kế toán &amp; Nhân sự.</p>
-            <ul class="feat-list">
-              <li>Toàn bộ tính năng <strong>StellarOffice Pro v1.9</strong> cho 5 máy tính</li>
-              <li>Cấp chứng nhận bản quyền theo tên Công ty / Email doanh nghiệp</li>
-              <li>Hỗ trợ cài đặt &amp; hướng dẫn nhanh cho cả phòng ban qua Zalo/Ultraview</li>
-              <li>Cập nhật miễn phí các bản nâng cấp tính năng mới</li>
-              <li>Ưu tiên tiếp nhận yêu cầu biểu mẫu riêng của doanh nghiệp</li>
-            </ul>
-          </div>
-          <button type="button" class="btn btn-outline" style="width:100%;" data-open-zalo="team">Liên hệ Zalo gói Doanh nghiệp</button>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Interactive FAQ -->
-  <section id="faq" class="section section-alt">
-    <div class="wrap">
-      <div class="section-head">
-        <span class="eyebrow">Câu hỏi thường gặp</span>
-        <h2>Giải Đáp Nhanh Trước Khi Cài Đặt</h2>
-      </div>
-      <div class="faq-list">
-        <div class="faq-item open">
-          <button type="button" class="faq-q">
-            <span>Phần mềm có gửi bảng lương, hóa đơn hay hợp đồng của công ty tôi lên mạng không?</span>
-            <span class="faq-chev">▾</span>
-          </button>
-          <div class="faq-a">
-            <strong>Không.</strong> StellarOffice v1.9 được thiết kế chạy Offline tại máy ngay trên máy tính Windows của bạn. Toàn bộ bộ đọc OCR tiếng Việt, chuyển đổi PDF/Word/Excel, đọc hóa đơn XML, tạo mã VietQR và che dữ liệu đều nằm cục bộ trong máy — bạn hoàn toàn có thể ngắt mạng Internet khi xử lý tài liệu mật.
-          </div>
-        </div>
-
-        <div class="faq-item">
-          <button type="button" class="faq-q">
-            <span>File Excel xuất từ MISA hoặc sao kê ngân hàng có nhiều dòng tiêu đề công ty phía trên, phần mềm có đọc được không?</span>
-            <span class="faq-chev">▾</span>
-          </button>
-          <div class="faq-a">
-            <strong>Đọc trực tiếp ngay trên v1.9.</strong> Phần mềm tự động dò tìm đúng dòng tiêu đề bảng thực tế, tự bỏ qua các dòng tên công ty/MST/ngày báo cáo ở trên cùng và hỗ trợ mở thẳng cả file <code>.xlsx</code> lẫn file <code>.csv</code> (UTF-8 / Windows-1258, phân cách dấu phẩy hoặc chấm phẩy).
-          </div>
-        </div>
-
-        <div class="faq-item">
-          <button type="button" class="faq-q">
-            <span>Laptop văn phòng cấu hình trung bình (Core i3/i5, RAM 8GB, không có card rời) có chạy mượt không?</span>
-            <span class="faq-chev">▾</span>
-          </button>
-          <div class="faq-a">
-            <strong>Chạy rất mượt.</strong> StellarOffice v1.9 được tối ưu riêng cho CPU văn phòng (4 nhân, 8GB RAM), bộ cài chỉ ~234 MB, không cài kèm dịch vụ chạy ngầm gây nặng máy và không đòi hỏi quyền Administrator khi cài đặt.
-          </div>
-        </div>
-
-        <div class="faq-item">
-          <button type="button" class="faq-q">
-            <span>Mua bản Pro 199.000đ là dùng mãi mãi hay phải đóng phí hàng năm?</span>
-            <span class="faq-chev">▾</span>
-          </button>
-          <div class="faq-a">
-            <strong>Thanh toán 1 lần, kích hoạt dùng trọn đời trên máy tính đó</strong> — không thu phí gia hạn tháng/năm. Khi có bản nâng cấp mới, bạn chỉ cần chạy bộ cài mới là phần mềm tự giữ nguyên bản quyền Pro đã kích hoạt.
-          </div>
-        </div>
-
-        <div class="faq-item">
-          <button type="button" class="faq-q">
-            <span>Cách kích hoạt lên StellarOffice Pro sau khi cài bản dùng thử như thế nào?</span>
-            <span class="faq-chev">▾</span>
-          </button>
-          <div class="faq-a">
-            Rất đơn giản trong 30 giây: mở StellarOffice → bấm vào thẻ <strong>Bản quyền của bạn</strong> → bấm <strong>Sao chép Mã Máy</strong> (dạng <code>STELLAR-XXXX-XXXX</code>) gửi qua Zalo → bạn sẽ nhận lại Mã Bản Quyền (<code>SO2-...</code>), dán vào là mở khóa Pro ngay lập tức mà không cần kết nối mạng.
+            <div class="pt-2">
+              <a href="https://github.com/Stellar-Office/stellar-office.github.io/releases/latest/download/StellarOffice_Setup_Offline.exe" class="magnetic-btn inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-electric to-electric2 px-5 py-2.5 text-sm font-bold text-white shadow hover:brightness-110">
+                ⬇ Dùng thử miễn phí
+              </a>
+            </div>
           </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- Final CTA -->
-  <section id="contact" class="section">
-    <div class="wrap">
-      <div class="cta-banner">
-        <h2>Sẵn Sàng Giảm 80% Thời Gian Làm Giấy Tờ Thủ Công?</h2>
-        <p>Nhắn Zalo <strong>0945.626.627</strong> ngay để nhận link tải bộ cài <strong>StellarOffice_Setup_v1.9.exe</strong> dùng thử miễn phí hoặc gửi Mã Máy để nhận License Key Pro trọn đời trong 2 phút.</p>
-        <div class="cta-btns">
-          <a href="https://zalo.me/0945626627" target="_blank" rel="noopener noreferrer" class="btn btn-white" id="cta-zalo-btn">
-            <svg width="20" height="20" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#0068FF"/><text x="16" y="20.5" text-anchor="middle" fill="#fff" font-size="11.5" font-weight="800" font-family="Inter,Segoe UI,sans-serif">Zalo</text></svg>
-            <span>Chat Zalo ngay: 0945.626.627</span>
+    <!-- 5. Bảo mật (id="security") -->
+    <section id="security" class="gsap-reveal py-12">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6 space-y-8">
+        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
+          <div class="max-w-xl">
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-ink tracking-tight">Kiến Trúc Bảo Mật Tại Máy</h2>
+            <p class="mt-2 text-sm text-muted">Thiết kế dành cho chứng từ tài chính, bảng lương và hợp đồng nội bộ.</p>
+          </div>
+
+          <!-- Animated SVG Diagram: File -> StellarOffice (local) -> Output, Internet crossed out -->
+          <div class="glass-panel rounded-xl p-4 w-full lg:w-[480px]">
+            <svg viewBox="0 0 460 110" class="w-full h-auto" aria-label="Sơ đồ xử lý dữ liệu offline tại máy">
+              <rect x="6" y="14" width="110" height="44" rx="8" fill="#0A0E1A" stroke="#1E293B" />
+              <text x="61" y="40" text-anchor="middle" fill="#F8FAFC" font-size="11" font-weight="600">File của bạn</text>
+
+              <line x1="116" y1="36" x2="164" y2="36" stroke="#3B82F6" stroke-width="2" class="flow-dash" />
+
+              <rect x="166" y="10" width="132" height="52" rx="10" fill="#0F172A" stroke="#3B82F6" stroke-width="1.5" />
+              <text x="232" y="33" text-anchor="middle" fill="#F8FAFC" font-size="11" font-weight="700">StellarOffice</text>
+              <text x="232" y="49" text-anchor="middle" fill="#E5C76B" font-size="9.5" font-weight="600">Xử lý trên máy</text>
+
+              <line x1="298" y1="36" x2="346" y2="36" stroke="#60A5FA" stroke-width="2" class="flow-dash" />
+
+              <rect x="348" y="14" width="106" height="44" rx="8" fill="#0A0E1A" stroke="#1E293B" />
+              <text x="401" y="40" text-anchor="middle" fill="#F8FAFC" font-size="11" font-weight="600">Kết quả</text>
+
+              <!-- Blocked Internet path -->
+              <line x1="232" y1="62" x2="232" y2="86" stroke="#475569" stroke-width="1.5" stroke-dasharray="3 3" />
+              <text x="232" y="101" text-anchor="middle" fill="#94A3B8" font-size="10">✕ Không gửi ra Internet</text>
+            </svg>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <div class="glass-panel rounded-xl p-5 space-y-2">
+            <i data-lucide="wifi-off" class="h-5 w-5 text-electric2"></i>
+            <h3 class="text-base font-bold text-ink">Offline hoàn toàn</h3>
+            <p class="text-xs text-muted leading-relaxed">File hóa đơn, sao kê, bảng lương nằm tại máy tính Windows của bạn, không tải lên máy chủ ngoài.</p>
+          </div>
+          <div class="glass-panel rounded-xl p-5 space-y-2">
+            <i data-lucide="key-round" class="h-5 w-5 text-electric2"></i>
+            <h3 class="text-base font-bold text-ink">Bản quyền gắn máy</h3>
+            <p class="text-xs text-muted leading-relaxed">Khóa bản quyền SO2 ký số theo Mã Máy, kích hoạt trực tiếp trên phần mềm không cần kết nối mạng.</p>
+          </div>
+          <div class="glass-panel rounded-xl p-5 space-y-2">
+            <i data-lucide="shield-alert" class="h-5 w-5 text-electric2"></i>
+            <h3 class="text-base font-bold text-ink">Hỏi AI không lộ mật</h3>
+            <p class="text-xs text-muted leading-relaxed">Ẩn tên công ty, số căn cước, số tài khoản và thông tin nhạy cảm trước khi trao đổi với AI.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Tải về & cài đặt (id="install") -->
+    <section id="install" class="gsap-reveal py-12 border-y border-line bg-bg1/65">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <!-- Download Card + SHA-256 -->
+        <div class="lg:col-span-6 glass-panel rounded-2xl p-6 space-y-4">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold uppercase tracking-wider text-electric2">Bản cài đặt chính thức</span>
+            <span class="rounded border border-softgold/40 bg-softgold/10 px-2 py-0.5 text-[11px] font-semibold text-softgold">v3.0 Offline</span>
+          </div>
+
+          <h2 class="text-xl font-bold text-ink">StellarOffice_Setup_Offline.exe</h2>
+          <p class="text-xs text-muted">Dung lượng: 200 MB · Yêu cầu: Windows 10/11 64-bit · Dùng thử: 3 trang PDF · 10 hóa đơn XML · 5 phiếu lương · 30 giao dịch sao kê.</p>
+
+          <div class="rounded-lg border border-line bg-bg0 p-3 flex items-center justify-between gap-2">
+            <div class="min-w-0">
+              <div class="text-[10px] font-semibold uppercase tracking-wider text-muted">SHA-256</div>
+              <code id="sha256-val" class="block truncate font-mono text-[11px] text-ink">846beaaa32f1e7c948d6510b467717f32dfde872dca3cafe6986a38598d011fb</code>
+            </div>
+            <button id="copy-sha-btn" type="button" class="shrink-0 rounded-md border border-line bg-surface px-2.5 py-1.5 text-[11px] font-semibold text-ink hover:border-electric2 transition">
+              Sao chép
+            </button>
+          </div>
+
+          <a href="https://github.com/Stellar-Office/stellar-office.github.io/releases/latest/download/StellarOffice_Setup_Offline.exe" class="magnetic-btn block w-full rounded-xl bg-gradient-to-r from-electric to-electric2 px-5 py-3 text-center text-sm font-bold text-white shadow-lg shadow-blue-500/20 hover:brightness-110">
+            ⬇ Tải StellarOffice_Setup_Offline.exe (200 MB)
           </a>
-          <a href="tel:0945626627" class="btn btn-outline" style="background:transparent; color:#FFFFFF; border-color:rgba(255,255,255,0.38);">Gọi trực tiếp: 0945.626.627</a>
-          <button type="button" class="btn btn-outline" id="btn-copy-zalo-cta" style="background:transparent; color:#FFFFFF; border-color:rgba(255,255,255,0.38);">Sao chép SĐT</button>
-        </div>
-        <div class="cta-sub-meta">Windows 10 / 11 (64-bit) · Bộ cài duy nhất ~234 MB · Cài đặt sạch trong 15 giây · Hỗ trợ trực tiếp 1-1 qua Zalo 0945.626.627</div>
-      </div>
-    </div>
-  </section>
 
-  <footer>
-    <div class="wrap foot-row">
-      <div style="display:flex; align-items:center; gap:8px;">
-        <img src="logo.png" alt="StellarOffice" style="width:22px; height:22px; border-radius:5px;" />
-        <strong>StellarOffice v1.9</strong> — Bộ công cụ Văn phòng, Kế toán &amp; Nhân sự Offline tại máy.
+          <p class="text-[11px] text-muted">Lưu ý SmartScreen: Nếu Windows cảnh báo, bấm <strong>More info → Run anyway</strong>.</p>
+        </div>
+
+        <!-- 4 Steps Timeline -->
+        <div class="lg:col-span-6 space-y-4">
+          <h3 class="text-xl font-bold text-ink">4 Bước Cài Đặt &amp; Kích Hoạt</h3>
+          <div class="relative pl-6 space-y-4">
+            <svg class="absolute left-2 top-2 bottom-2 w-1 h-[calc(100%-1rem)] pointer-events-none" viewBox="0 0 2 200" preserveAspectRatio="none" aria-hidden="true">
+              <line x1="1" y1="0" x2="1" y2="200" stroke="#1E293B" stroke-width="2" />
+              <line id="install-vline" x1="1" y1="0" x2="1" y2="200" stroke="#3B82F6" stroke-width="2" stroke-dasharray="200" stroke-dashoffset="200" />
+            </svg>
+
+            <div class="glass-panel rounded-xl p-3.5">
+              <div class="text-xs font-bold text-electric2">Bước 1 · Tải &amp; Cài đặt</div>
+              <p class="text-xs text-muted mt-1">Chạy file cài đặt trên Windows 10/11 (SmartScreen: More info → Run anyway).</p>
+            </div>
+            <div class="glass-panel rounded-xl p-3.5">
+              <div class="text-xs font-bold text-electric2">Bước 2 · Dùng thử trực tiếp</div>
+              <p class="text-xs text-muted mt-1">Kiểm chứng đầy đủ tính năng ngay trên chứng từ công việc của bạn.</p>
+            </div>
+            <div class="glass-panel rounded-xl p-3.5">
+              <div class="text-xs font-bold text-electric2">Bước 3 · Sao chép Mã Máy</div>
+              <p class="text-xs text-muted mt-1">Bấm "Sao chép" Mã Máy trong mục Bản quyền và gửi qua Zalo hỗ trợ.</p>
+            </div>
+            <div class="glass-panel rounded-xl p-3.5">
+              <div class="text-xs font-bold text-electric2">Bước 4 · Kích hoạt mã SO2</div>
+              <p class="text-xs text-muted mt-1">Nhận mã bản quyền SO2-… dán vào ô Kích hoạt để mở khóa.</p>
+            </div>
+          </div>
+        </div>
       </div>
-      <div>Zalo hỗ trợ: <a href="https://zalo.me/0945626627" target="_blank" rel="noopener noreferrer" style="color:var(--navy-800); font-weight:700; text-decoration:none;">0945.626.627</a> · © 2026 StellarOffice</div>
+    </section>
+
+    <!-- 7. Bản quyền (4 thẻ gọn, không số giá) -->
+    <section id="pricing" class="gsap-reveal py-12">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6">
+        <div class="text-center max-w-xl mx-auto mb-7">
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-ink tracking-tight">Lựa Chọn Bản Quyền</h2>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="glass-panel rounded-xl p-5 flex flex-col justify-between gap-4">
+            <div>
+              <h3 class="text-base font-bold text-ink">Dùng thử miễn phí</h3>
+              <p class="text-xs text-muted mt-1.5">Đầy đủ tính năng với giới hạn khối lượng tải về.</p>
+            </div>
+            <a href="https://zalo.me/0945626627" target="_blank" rel="noopener noreferrer" class="rounded-lg border border-line bg-bg0 px-3 py-2 text-center text-xs font-semibold text-ink hover:border-electric2 transition">Liên hệ Zalo nhận báo giá</a>
+          </div>
+
+          <div class="glass-panel rounded-xl p-5 flex flex-col justify-between gap-4">
+            <div>
+              <h3 class="text-base font-bold text-ink">Theo module</h3>
+              <p class="text-xs text-muted mt-1.5">Chọn mở khóa đúng module bạn dùng thường xuyên.</p>
+            </div>
+            <a href="https://zalo.me/0945626627" target="_blank" rel="noopener noreferrer" class="rounded-lg border border-line bg-bg0 px-3 py-2 text-center text-xs font-semibold text-ink hover:border-electric2 transition">Liên hệ Zalo nhận báo giá</a>
+          </div>
+
+          <div class="glass-panel rounded-xl p-5 flex flex-col justify-between gap-4">
+            <div>
+              <h3 class="text-base font-bold text-ink">Combo</h3>
+              <p class="text-xs text-muted mt-1.5">Kết hợp các module theo bộ phận Kế toán / HR / Văn phòng.</p>
+            </div>
+            <a href="https://zalo.me/0945626627" target="_blank" rel="noopener noreferrer" class="rounded-lg border border-line bg-bg0 px-3 py-2 text-center text-xs font-semibold text-ink hover:border-electric2 transition">Liên hệ Zalo nhận báo giá</a>
+          </div>
+
+          <div class="rounded-xl border border-electric bg-surface/90 p-5 flex flex-col justify-between gap-4 shadow-lg shadow-blue-500/10">
+            <div>
+              <span class="text-[10px] font-bold uppercase tracking-wider text-electric2">Đầy đủ 8 module</span>
+              <h3 class="text-base font-bold text-ink mt-0.5">Bản FULL</h3>
+              <p class="text-xs text-muted mt-1.5">Mở khóa toàn bộ 8 module StellarOffice v3.0 trên Windows.</p>
+            </div>
+            <a href="https://zalo.me/0945626627" target="_blank" rel="noopener noreferrer" class="rounded-lg bg-gradient-to-r from-electric to-electric2 px-3 py-2 text-center text-xs font-bold text-white hover:brightness-110 transition">Liên hệ Zalo nhận báo giá</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. Hỏi đáp (6 câu, 2 cột) -->
+    <section id="faq" class="gsap-reveal py-12 border-t border-line bg-bg1/65">
+      <div class="mx-auto max-w-5xl px-4 sm:px-6">
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-ink text-center mb-7">Câu Hỏi Thường Gặp</h2>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-x-10 divide-y divide-line md:divide-y-0">
+          <div class="divide-y divide-line">
+            <details class="group py-3.5">
+              <summary class="flex cursor-pointer list-none items-center justify-between text-sm font-semibold text-ink">
+                <span>Phần mềm có chạy offline hoàn toàn không?</span>
+                <i data-lucide="chevron-down" class="h-4 w-4 text-muted transition group-open:rotate-180"></i>
+              </summary>
+              <p class="mt-2 text-xs text-muted leading-relaxed">Có. StellarOffice v3.0 xử lý hoàn toàn offline trên Windows 10/11.</p>
+            </details>
+            <details class="group py-3.5">
+              <summary class="flex cursor-pointer list-none items-center justify-between text-sm font-semibold text-ink">
+                <span>Dữ liệu file của công ty đi đâu khi xử lý?</span>
+                <i data-lucide="chevron-down" class="h-4 w-4 text-muted transition group-open:rotate-180"></i>
+              </summary>
+              <p class="mt-2 text-xs text-muted leading-relaxed">Không đi đâu cả. Toàn bộ hóa đơn, sao kê, bảng lương và hợp đồng ở nguyên trên máy bạn.</p>
+            </details>
+            <details class="group py-3.5">
+              <summary class="flex cursor-pointer list-none items-center justify-between text-sm font-semibold text-ink">
+                <span>Gặp cảnh báo SmartScreen khi cài đặt thì xử lý thế nào?</span>
+                <i data-lucide="chevron-down" class="h-4 w-4 text-muted transition group-open:rotate-180"></i>
+              </summary>
+              <p class="mt-2 text-xs text-muted leading-relaxed">Bấm More info rồi chọn Run anyway để tiếp tục cài đặt.</p>
+            </details>
+          </div>
+
+          <div class="divide-y divide-line">
+            <details class="group py-3.5">
+              <summary class="flex cursor-pointer list-none items-center justify-between text-sm font-semibold text-ink">
+                <span>Cách kích hoạt bản quyền sau khi cài như thế nào?</span>
+                <i data-lucide="chevron-down" class="h-4 w-4 text-muted transition group-open:rotate-180"></i>
+              </summary>
+              <p class="mt-2 text-xs text-muted leading-relaxed">Bấm Sao chép Mã Máy trong app, gửi qua Zalo để nhận mã SO2-… dán vào ô Kích hoạt.</p>
+            </details>
+            <details class="group py-3.5">
+              <summary class="flex cursor-pointer list-none items-center justify-between text-sm font-semibold text-ink">
+                <span>Có thể mua lẻ theo từng module không?</span>
+                <i data-lucide="chevron-down" class="h-4 w-4 text-muted transition group-open:rotate-180"></i>
+              </summary>
+              <p class="mt-2 text-xs text-muted leading-relaxed">Có. Bạn có thể chọn mua lẻ từng module, ghép Combo hoặc chọn Bản FULL.</p>
+            </details>
+            <details class="group py-3.5">
+              <summary class="flex cursor-pointer list-none items-center justify-between text-sm font-semibold text-ink">
+                <span>Bản dùng thử có giới hạn gì?</span>
+                <i data-lucide="chevron-down" class="h-4 w-4 text-muted transition group-open:rotate-180"></i>
+              </summary>
+              <p class="mt-2 text-xs text-muted leading-relaxed">Đầy đủ tính năng, giới hạn khối lượng: 3 trang PDF, 10 hóa đơn XML, 5 phiếu lương và 30 giao dịch sao kê.</p>
+            </details>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. CTA cuối -->
+    <section class="py-10 border-t border-line bg-bg0">
+      <div class="mx-auto max-w-3xl px-4 sm:px-6 text-center space-y-4">
+        <h2 class="text-2xl font-extrabold text-ink">Sẵn sàng trải nghiệm StellarOffice v3.0?</h2>
+        <p class="text-sm text-muted">Nhắn Zalo hoặc bình luận "Stellar" trên Facebook/TikTok để được hướng dẫn chi tiết.</p>
+        <div class="flex flex-wrap justify-center gap-3">
+          <a href="https://github.com/Stellar-Office/stellar-office.github.io/releases/latest/download/StellarOffice_Setup_Offline.exe" class="magnetic-btn rounded-xl bg-gradient-to-r from-electric to-electric2 px-6 py-2.5 text-sm font-bold text-white shadow hover:brightness-110">
+            ⬇ Tải miễn phí cho Windows
+          </a>
+          <a href="https://zalo.me/0945626627" target="_blank" rel="noopener noreferrer" class="rounded-xl border border-line bg-surface px-6 py-2.5 text-sm font-semibold text-ink hover:border-electric2 transition">
+            Zalo: 0945.626.627
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="relative z-10 border-t border-line bg-bg0 py-5">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-muted">
+      <span>© 2026 StellarOffice · v3.0 Offline trên Windows</span>
+      <div class="flex items-center gap-5">
+        <a href="PRIVACY_POLICY.txt" class="hover:text-ink transition">Chính sách bảo mật</a>
+        <a href="https://zalo.me/0945626627" target="_blank" rel="noopener noreferrer" class="hover:text-ink transition">Zalo: 0945.626.627</a>
+      </div>
     </div>
   </footer>
 
-  <!-- Floating Commercial Zalo Contact Widget -->
-  <div class="zalo-dock" id="zalo-dock">
-    <div class="zalo-card" id="zalo-card" role="dialog" aria-label="Hỗ trợ nhanh qua Zalo">
-      <div class="zalo-card-head">
-        <div class="zalo-head-info">
-          <img src="logo.png" alt="StellarOffice" class="zalo-head-avatar" />
-          <div>
-            <div class="zalo-head-title">Hỗ trợ StellarOffice v1.9</div>
-            <div class="zalo-head-sub"><span class="zalo-online-dot"></span><span>Zalo 0945.626.627 · Phản hồi trong 2 phút</span></div>
-          </div>
-        </div>
-        <button type="button" class="zalo-close-btn" id="btn-zalo-close" aria-label="Đóng khung Zalo">✕</button>
-      </div>
-      <div class="zalo-card-body">
-        <div class="zalo-bubble">
-          Chào bạn! Cần nhận link tải bản <strong>StellarOffice v1.9</strong> dùng thử hoặc cấp <strong>License Key Pro trọn đời</strong>, hãy bấm chọn nhu cầu bên dưới để nhắn Zalo ngay:
-        </div>
-        <div class="zalo-quick-lbl">Chọn nhanh nội dung cần hỗ trợ (tự chép &amp; mở Zalo):</div>
-        <div class="zalo-quick-list">
-          <button type="button" class="zalo-quick-btn" data-zalo-plan="trial" data-zalo-msg="Chào shop, mình muốn nhận link tải bản dùng thử StellarOffice v1.9 miễn phí.">
-            <span>1. Nhận link tải bản dùng thử v1.9 (0đ)</span><span>→</span>
-          </button>
-          <button type="button" class="zalo-quick-btn" data-zalo-plan="pro" data-zalo-msg="Chào shop, mình muốn mua StellarOffice Pro v1.9 trọn đời (199.000đ / 1 máy).">
-            <span>2. Mua StellarOffice Pro trọn đời (199k)</span><span>→</span>
-          </button>
-          <button type="button" class="zalo-quick-btn" data-zalo-plan="team" data-zalo-msg="Chào shop, mình muốn tư vấn Gói Văn Phòng 5 máy (790.000đ trọn đời) cho công ty.">
-            <span>3. Tư vấn Gói Văn phòng 5 máy (790k)</span><span>→</span>
-          </button>
-        </div>
-        <a href="https://zalo.me/0945626627" target="_blank" rel="noopener noreferrer" class="zalo-open-btn" id="btn-zalo-direct">
-          <svg width="20" height="20" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#FFFFFF"/><text x="16" y="20.5" text-anchor="middle" fill="#0068FF" font-size="11.5" font-weight="800" font-family="Inter,Segoe UI,sans-serif">Zalo</text></svg>
-          <span>Mở Chat Zalo · 0945.626.627</span>
-        </a>
-        <div class="zalo-sub-actions">
-          <a href="tel:0945626627" class="zalo-mini-btn">Gọi 0945.626.627</a>
-          <button type="button" class="zalo-mini-btn" id="btn-copy-zalo-widget">Sao chép SĐT</button>
-        </div>
-      </div>
-    </div>
-
-    <div class="zalo-fab-row">
-      <button type="button" class="zalo-fab-label" id="btn-zalo-pill">
-        <span class="zalo-online-dot"></span>
-        <span>Chat Zalo · 0945.626.627</span>
-      </button>
-      <button type="button" class="zalo-fab" id="btn-zalo-fab" aria-label="Mở khung chat Zalo 0945626627" title="Chat Zalo hỗ trợ: 0945.626.627">
-        <span class="zalo-fab-badge">1</span>
-        <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true">
-          <path d="M16 4C9.4 4 4 8.9 4 14.9c0 3.3 1.6 6.3 4.2 8.3-.2 1.7-.9 3.6-1.8 4.6-.3.3-.1.9.4.8 2.4-.3 4.8-1.2 6.4-2.2.9.2 1.8.3 2.8.3 6.6 0 12-4.9 12-10.9S22.6 4 16 4z" fill="#FFFFFF"/>
-          <text x="16" y="18.2" text-anchor="middle" fill="#0068FF" font-size="9.4" font-weight="800" font-family="Inter,Segoe UI,sans-serif">Zalo</text>
-        </svg>
-      </button>
-    </div>
+  <!-- Floating Tech Assistant Chat Button (bottom-right, 60px) -->
+  <div id="chat-widget-root" class="fixed bottom-5 right-5 z-50">
+    <div id="chat-pulse" class="chat-pulse-ring pointer-events-none absolute inset-0 rounded-full bg-electric/45"></div>
+    <button id="chat-fab" type="button" title="Chat với chúng tôi" aria-label="Chat với chúng tôi" class="relative flex h-[60px] w-[60px] items-center justify-center rounded-full bg-gradient-to-br from-electric to-electric2 text-white shadow-2xl shadow-blue-500/40 hover:brightness-110 transition">
+      <i data-lucide="message-circle" class="h-7 w-7"></i>
+      <span class="absolute top-0.5 right-0.5 h-3.5 w-3.5 rounded-full border-2 border-bg0 bg-emerald-400"></span>
+    </button>
   </div>
 
-  <div class="zalo-toast" id="zalo-toast"></div>
+  <!-- Glassmorphism Chat Panel (380x560 desktop, fullscreen mobile) -->
+  <div id="chat-panel" role="dialog" aria-label="Trợ lý StellarOffice" class="hidden fixed inset-0 sm:inset-auto sm:bottom-24 sm:right-5 z-50 w-full h-full sm:w-[380px] sm:h-[560px] sm:rounded-2xl border border-line bg-[#0B1120]/95 backdrop-blur-xl shadow-2xl flex flex-col overflow-hidden">
+    <!-- Header -->
+    <div class="flex items-center justify-between border-b border-line bg-surface/90 px-4 py-3">
+      <div class="flex items-center gap-2.5">
+        <img src="logo.png" alt="StellarOffice" class="h-8 w-8 rounded-lg border border-line" />
+        <div>
+          <div class="flex items-center gap-1.5 text-sm font-bold text-ink">
+            <span>Trợ lý StellarOffice</span>
+            <span class="h-2 w-2 rounded-full bg-emerald-400"></span>
+          </div>
+          <div class="text-[10px] font-medium text-electric2">Trả lời tự động</div>
+        </div>
+      </div>
+      <div class="flex items-center gap-1.5">
+        <button id="chat-mute-btn" type="button" title="Bật/tắt âm thanh" aria-label="Bật/tắt âm thanh" class="rounded-lg border border-line p-1.5 text-muted hover:text-ink transition">
+          <i data-lucide="volume-2" class="h-4 w-4"></i>
+        </button>
+        <button id="chat-close-btn" type="button" title="Thu nhỏ" aria-label="Đóng khung chat" class="rounded-lg border border-line p-1.5 text-muted hover:text-ink transition">
+          <i data-lucide="x" class="h-4 w-4"></i>
+        </button>
+      </div>
+    </div>
 
+    <!-- Messages Area -->
+    <div id="chat-messages" class="flex-1 overflow-y-auto p-3.5 space-y-3 text-xs leading-relaxed"></div>
+
+    <!-- Quick Suggestion Chips -->
+    <div id="chat-chips" class="border-t border-line/70 bg-bg1/80 px-3 py-2 flex flex-wrap gap-1.5">
+      <button type="button" data-chip="Tải & cài đặt" class="chat-chip rounded-full border border-line bg-surface px-2.5 py-1 text-[11px] font-medium text-ink hover:border-electric2 transition">Tải &amp; cài đặt</button>
+      <button type="button" data-chip="App có gửi file lên mạng không?" class="chat-chip rounded-full border border-line bg-surface px-2.5 py-1 text-[11px] font-medium text-ink hover:border-electric2 transition">App có gửi file lên mạng không?</button>
+      <button type="button" data-chip="Dùng thử được gì?" class="chat-chip rounded-full border border-line bg-surface px-2.5 py-1 text-[11px] font-medium text-ink hover:border-electric2 transition">Dùng thử được gì?</button>
+      <button type="button" data-chip="Kích hoạt bản quyền" class="chat-chip rounded-full border border-line bg-surface px-2.5 py-1 text-[11px] font-medium text-ink hover:border-electric2 transition">Kích hoạt bản quyền</button>
+      <button type="button" data-chip="Báo giá / mua module" class="chat-chip rounded-full border border-line bg-surface px-2.5 py-1 text-[11px] font-medium text-ink hover:border-electric2 transition">Báo giá / mua module</button>
+      <button type="button" data-chip="Gặp người thật" class="chat-chip rounded-full border border-line bg-surface px-2.5 py-1 text-[11px] font-medium text-ink hover:border-electric2 transition">Gặp người thật</button>
+    </div>
+
+    <!-- Input Bar -->
+    <form id="chat-form" class="border-t border-line bg-surface/90 p-2.5 flex items-center gap-2">
+      <input id="chat-input" type="text" placeholder="Nhập câu hỏi của bạn..." autocomplete="off" class="flex-1 rounded-lg border border-line bg-bg0 px-3 py-2 text-xs text-ink placeholder:text-muted focus:border-electric2 focus:outline-none" />
+      <button id="chat-send-btn" type="submit" aria-label="Gửi tin nhắn" class="rounded-lg bg-gradient-to-r from-electric to-electric2 px-3 py-2 text-xs font-bold text-white hover:brightness-110 transition">
+        Gửi
+      </button>
+    </form>
+  </div>
+
+  <!-- Self-hosted vendor scripts -->
+  <script src="vendor/gsap.min.js"></script>
+  <script src="vendor/ScrollTrigger.min.js"></script>
+  <script src="vendor/lenis.min.js"></script>
+  <script src="vendor/splitting.min.js"></script>
+  <script src="vendor/lucide.min.js"></script>
   <script>
-    const ZALO_PHONE = '0945626627';
-    const ZALO_URL = 'https://zalo.me/' + ZALO_PHONE;
+    if (window.lucide) lucide.createIcons();
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    function showZaloToast(msg) {
-      const t = document.getElementById('zalo-toast');
-      if (!t) return;
-      t.textContent = msg;
-      t.classList.add('show');
-      clearTimeout(window._ztTimer);
-      window._ztTimer = setTimeout(() => t.classList.remove('show'), 2800);
+    // GSAP + ScrollTrigger + Splitting + Lenis
+    if (window.gsap && window.ScrollTrigger) {
+      gsap.registerPlugin(ScrollTrigger);
+      if (!reduceMotion && window.Splitting) {
+        Splitting();
+        gsap.from('.hero-h1 .char', { opacity: 0, y: 12, stagger: 0.018, duration: 0.42, ease: 'power2.out' });
+      }
+      if (!reduceMotion) {
+        gsap.to('#hero-app-win', {
+          scrollTrigger: { trigger: '#hero-section', start: 'top top', end: 'bottom top', scrub: true },
+          y: -14,
+          rotateY: -2,
+          rotateX: 1,
+        });
+        gsap.to('#install-vline', {
+          scrollTrigger: { trigger: '#install', start: 'top 80%', end: 'center 50%', scrub: true },
+          strokeDashoffset: 0,
+        });
+        gsap.utils.toArray('.gsap-reveal').forEach((sec) => {
+          gsap.from(sec, {
+            opacity: 0.85,
+            y: 18,
+            duration: 0.55,
+            ease: 'power2.out',
+            scrollTrigger: { trigger: sec, start: 'top 88%', once: true },
+          });
+        });
+      }
     }
 
-    async function copyTextSilent(txt) {
+    if (!reduceMotion && window.Lenis) {
+      const lenis = new Lenis({ duration: 1.05 });
+      if (window.ScrollTrigger) lenis.on('scroll', ScrollTrigger.update);
+      if (window.gsap) {
+        gsap.ticker.add((t) => lenis.raf(t * 1000));
+        gsap.ticker.lagSmoothing(0);
+      }
+      document.querySelectorAll('a.nav-link[href^="#"]').forEach((a) => {
+        a.addEventListener('click', (e) => {
+          const target = document.querySelector(a.getAttribute('href'));
+          if (target) { e.preventDefault(); lenis.scrollTo(target); }
+        });
+      });
+    }
+
+    // Cosmic Network Background: custom Three.js on desktop >= 1024px, lightweight 2D canvas on mobile/reduced-motion
+    const cosmicCanvas = document.getElementById('cosmic-canvas');
+    if (cosmicCanvas) {
+      if (!reduceMotion && window.innerWidth >= 1024) {
+        const sc = document.createElement('script');
+        sc.src = 'vendor/three.min.js';
+        sc.onload = () => {
+          if (!window.THREE) return;
+          const THREE = window.THREE;
+          const renderer = new THREE.WebGLRenderer({ canvas: cosmicCanvas, alpha: true, antialias: true });
+          renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+          renderer.setSize(window.innerWidth, window.innerHeight);
+
+          const scene = new THREE.Scene();
+          scene.fog = new THREE.FogExp2(0x05070f, 0.0022);
+          const camera = new THREE.PerspectiveCamera(55, window.innerWidth / window.innerHeight, 1, 1000);
+          camera.position.z = 260;
+
+          const COUNT = 180;
+          const pos = new Float32Array(COUNT * 3);
+          const col = new Float32Array(COUNT * 3);
+          const vel = [];
+          const cBlue = new THREE.Color(0x3b82f6);
+          const cLight = new THREE.Color(0x60a5fa);
+          const cGold = new THREE.Color(0xe5c76b);
+
+          for (let i = 0; i < COUNT; i++) {
+            pos[i * 3] = (Math.random() - 0.5) * 440;
+            pos[i * 3 + 1] = (Math.random() - 0.5) * 280;
+            pos[i * 3 + 2] = (Math.random() - 0.5) * 260;
+            vel.push((Math.random() - 0.5) * 0.14, (Math.random() - 0.5) * 0.14, (Math.random() - 0.5) * 0.1);
+            const cc = i % 15 === 0 ? cGold : (i % 2 === 0 ? cBlue : cLight);
+            col[i * 3] = cc.r; col[i * 3 + 1] = cc.g; col[i * 3 + 2] = cc.b;
+          }
+
+          const pGeo = new THREE.BufferGeometry();
+          pGeo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+          pGeo.setAttribute('color', new THREE.BufferAttribute(col, 3));
+          const pMat = new THREE.PointsMaterial({ size: 2.6, vertexColors: true, transparent: true, opacity: 0.9 });
+          const points = new THREE.Points(pGeo, pMat);
+          scene.add(points);
+
+          const MAX_LINES = 600;
+          const linePos = new Float32Array(MAX_LINES * 6);
+          const lineCol = new Float32Array(MAX_LINES * 6);
+          const lGeo = new THREE.BufferGeometry();
+          lGeo.setAttribute('position', new THREE.BufferAttribute(linePos, 3));
+          lGeo.setAttribute('color', new THREE.BufferAttribute(lineCol, 3));
+          const lMat = new THREE.LineBasicMaterial({ vertexColors: true, transparent: true, opacity: 0.35 });
+          const lines = new THREE.LineSegments(lGeo, lMat);
+          scene.add(lines);
+
+          // Data pulses traveling along edges
+          const PULSE_COUNT = 10;
+          const pulsePos = new Float32Array(PULSE_COUNT * 3);
+          const pulseGeo = new THREE.BufferGeometry();
+          pulseGeo.setAttribute('position', new THREE.BufferAttribute(pulsePos, 3));
+          const pulseMat = new THREE.PointsMaterial({ size: 4.2, color: 0xe5c76b, transparent: true, opacity: 0.95 });
+          const pulses = new THREE.Points(pulseGeo, pulseMat);
+          scene.add(pulses);
+          const pulseEdges = Array.from({ length: PULSE_COUNT }, () => ({ a: 0, b: 1, t: Math.random() }));
+
+          let mx = 0, my = 0;
+          window.addEventListener('mousemove', (e) => {
+            mx = (e.clientX / window.innerWidth - 0.5) * 18;
+            my = (e.clientY / window.innerHeight - 0.5) * 12;
+          });
+          window.addEventListener('resize', () => {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+          });
+
+          const animate = () => {
+            requestAnimationFrame(animate);
+            for (let i = 0; i < COUNT; i++) {
+              pos[i * 3] += vel[i * 3];
+              pos[i * 3 + 1] += vel[i * 3 + 1];
+              pos[i * 3 + 2] += vel[i * 3 + 2];
+              if (Math.abs(pos[i * 3]) > 220) vel[i * 3] *= -1;
+              if (Math.abs(pos[i * 3 + 1]) > 140) vel[i * 3 + 1] *= -1;
+              if (Math.abs(pos[i * 3 + 2]) > 130) vel[i * 3 + 2] *= -1;
+            }
+            pGeo.attributes.position.needsUpdate = true;
+
+            let lIdx = 0;
+            const activePairs = [];
+            for (let i = 0; i < COUNT && lIdx < MAX_LINES; i++) {
+              for (let j = i + 1; j < COUNT && lIdx < MAX_LINES; j++) {
+                const dx = pos[i * 3] - pos[j * 3];
+                const dy = pos[i * 3 + 1] - pos[j * 3 + 1];
+                const dz = pos[i * 3 + 2] - pos[j * 3 + 2];
+                const d2 = dx * dx + dy * dy + dz * dz;
+                if (d2 < 3600) {
+                  const fade = 1 - Math.sqrt(d2) / 60;
+                  linePos[lIdx * 6] = pos[i * 3]; linePos[lIdx * 6 + 1] = pos[i * 3 + 1]; linePos[lIdx * 6 + 2] = pos[i * 3 + 2];
+                  linePos[lIdx * 6 + 3] = pos[j * 3]; linePos[lIdx * 6 + 4] = pos[j * 3 + 1]; linePos[lIdx * 6 + 5] = pos[j * 3 + 2];
+                  lineCol[lIdx * 6] = 0.23 * fade; lineCol[lIdx * 6 + 1] = 0.51 * fade; lineCol[lIdx * 6 + 2] = 0.96 * fade;
+                  lineCol[lIdx * 6 + 3] = 0.37 * fade; lineCol[lIdx * 6 + 4] = 0.65 * fade; lineCol[lIdx * 6 + 5] = 0.98 * fade;
+                  if (activePairs.length < 40) activePairs.push([i, j]);
+                  lIdx++;
+                }
+              }
+            }
+            lGeo.setDrawRange(0, lIdx * 2);
+            lGeo.attributes.position.needsUpdate = true;
+            lGeo.attributes.color.needsUpdate = true;
+
+            if (activePairs.length > 0) {
+              for (let p = 0; p < PULSE_COUNT; p++) {
+                const pe = pulseEdges[p];
+                pe.t += 0.015;
+                if (pe.t >= 1) {
+                  const pair = activePairs[Math.floor(Math.random() * activePairs.length)];
+                  pe.a = pair[0]; pe.b = pair[1]; pe.t = 0;
+                }
+                const a = pe.a * 3, b = pe.b * 3;
+                pulsePos[p * 3] = pos[a] + (pos[b] - pos[a]) * pe.t;
+                pulsePos[p * 3 + 1] = pos[a + 1] + (pos[b + 1] - pos[a + 1]) * pe.t;
+                pulsePos[p * 3 + 2] = pos[a + 2] + (pos[b + 2] - pos[a + 2]) * pe.t;
+              }
+              pulseGeo.attributes.position.needsUpdate = true;
+            }
+
+            camera.position.x += (mx - camera.position.x) * 0.03;
+            camera.position.y += (-my - camera.position.y) * 0.03;
+            scene.rotation.y += 0.0007;
+            renderer.render(scene, camera);
+          };
+          animate();
+        };
+        document.body.appendChild(sc);
+      } else {
+        // Mobile / reduced-motion static 2D canvas (<= 60 points, NO three.js)
+        const ctx = cosmicCanvas.getContext('2d');
+        if (ctx) {
+          cosmicCanvas.width = window.innerWidth;
+          cosmicCanvas.height = window.innerHeight;
+          const pts = Array.from({ length: 48 }, () => ({
+            x: Math.random() * cosmicCanvas.width,
+            y: Math.random() * cosmicCanvas.height,
+          }));
+          ctx.strokeStyle = 'rgba(59, 130, 246, 0.16)';
+          ctx.lineWidth = 1;
+          for (let i = 0; i < pts.length; i++) {
+            for (let j = i + 1; j < pts.length; j++) {
+              const dx = pts[i].x - pts[j].x, dy = pts[i].y - pts[j].y;
+              if (dx * dx + dy * dy < 14000) {
+                ctx.beginPath(); ctx.moveTo(pts[i].x, pts[i].y); ctx.lineTo(pts[j].x, pts[j].y); ctx.stroke();
+              }
+            }
+          }
+          pts.forEach((p, idx) => {
+            ctx.fillStyle = idx % 10 === 0 ? '#E5C76B' : '#60A5FA';
+            ctx.globalAlpha = 0.65;
+            ctx.beginPath(); ctx.arc(p.x, p.y, 1.8, 0, Math.PI * 2); ctx.fill();
+          });
+          ctx.globalAlpha = 1;
+        }
+      }
+    }
+
+    // 8 Module Demo Tabs (HD WebP + AI Scan + Highlight Boxes)
+    const DEMO_MODULES = [
+      {
+        title: 'Hóa đơn điện tử XML',
+        img: 'img/hd/xml.webp',
+        highlights: [
+          { x: '16%', y: '24%', w: '32%', h: '18%', label: 'Đọc XML/ZIP TT78' },
+          { x: '52%', y: '50%', w: '36%', h: '22%', label: 'Xuất bảng Excel' }
+        ],
+        bullets: [
+          'Đọc hàng loạt file XML/ZIP theo Thông tư 78 ra bảng Excel.',
+          'In hàng loạt bản thể hiện PDF từ file XML gốc.',
+          'Kiểm tra chữ ký số điện tử ngay trên máy tính.'
+        ]
+      },
+      {
+        title: 'Sao kê & Đối chiếu',
+        img: 'img/hd/sao_ke.webp',
+        highlights: [
+          { x: '12%', y: '28%', w: '34%', h: '20%', label: 'Chuẩn hóa sao kê' },
+          { x: '50%', y: '52%', w: '38%', h: '22%', label: 'Đối chiếu hóa đơn' }
+        ],
+        bullets: [
+          'Chuẩn hóa sao kê PDF, Excel, CSV về một bảng thống nhất.',
+          'Đối chiếu khớp giao dịch với bảng kê hóa đơn nhanh chóng.',
+          'Đọc mã QR chuyển khoản ngay trong phần mềm.'
+        ]
+      },
+      {
+        title: 'PDF → Excel & Word (OCR)',
+        img: 'img/hd/pdf_ocr.webp',
+        highlights: [
+          { x: '14%', y: '22%', w: '36%', h: '20%', label: 'OCR tiếng Việt' },
+          { x: '54%', y: '48%', w: '34%', h: '24%', label: 'Giữ nguyên bố cục' }
+        ],
+        bullets: [
+          'Nhận diện chữ tiếng Việt có dấu từ PDF thường và bản scan.',
+          'Xuất sang Excel hoặc Word giữ nguyên bố cục bảng biểu.',
+          'Không cần tải tài liệu lên trang web chuyển đổi online.'
+        ]
+      },
+      {
+        title: 'PDF Studio',
+        img: 'img/hd/pdf_studio.webp',
+        highlights: [
+          { x: '14%', y: '20%', w: '38%', h: '20%', label: '16 công cụ PDF' },
+          { x: '55%', y: '52%', w: '34%', h: '22%', label: 'Ký & đóng dấu' }
+        ],
+        bullets: [
+          '16 công cụ PDF: sắp trang, ký tay, đóng dấu, gộp, tách, nén.',
+          'Xóa trang trắng tự động, chuyển đổi ảnh ↔ PDF.',
+          'OCR tìm chữ và bôi đen thông tin nhạy cảm trực tiếp.'
+        ]
+      },
+      {
+        title: 'Trợ lý Excel Kế toán',
+        img: 'img/hd/excel.webp',
+        highlights: [
+          { x: '15%', y: '24%', w: '35%', h: '20%', label: 'Gộp file & tuổi nợ' },
+          { x: '54%', y: '50%', w: '35%', h: '22%', label: 'Tổng hợp tự động' }
+        ],
+        bullets: [
+          'Gộp nhiều file Excel chi nhánh, đối chiếu và kiểm tra dữ liệu.',
+          'Phân tích tuổi nợ 5 mốc chuẩn và làm sạch bảng tính.',
+          'Tách file theo cột và tổng hợp dữ liệu chỉ với vài thao tác.'
+        ]
+      },
+      {
+        title: 'Nhân sự & Tiền lương',
+        img: 'img/hd/nhan_su.webp',
+        highlights: [
+          { x: '14%', y: '24%', w: '36%', h: '20%', label: 'Tách phiếu lương' },
+          { x: '52%', y: '50%', w: '36%', h: '22%', label: 'Lương Gross↔Net' }
+        ],
+        bullets: [
+          'Tách phiếu lương từng nhân sự và đặt mật khẩu tự động.',
+          'Trộn hợp đồng Word hàng loạt sẵn sàng in.',
+          'Tính lương Gross ↔ Net và lập phiếu thu/chi gọn gàng.'
+        ]
+      },
+      {
+        title: 'Văn phòng & Báo giá',
+        img: 'img/hd/bao_gia.webp',
+        highlights: [
+          { x: '16%', y: '22%', w: '34%', h: '20%', label: 'Báo giá VietQR' },
+          { x: '52%', y: '48%', w: '36%', h: '22%', label: 'Công văn NĐ30' }
+        ],
+        bullets: [
+          'Tạo báo giá chuyên nghiệp tích hợp mã VietQR.',
+          'So sánh báo giá nhiều nhà cung cấp trên cùng một bảng.',
+          'Soạn công văn đúng thể thức NĐ30 và so sánh 2 bản hợp đồng.'
+        ]
+      },
+      {
+        title: 'Bảo mật & AI kín',
+        img: 'img/hd/ai_kin.webp',
+        highlights: [
+          { x: '16%', y: '24%', w: '34%', h: '20%', label: 'Che dữ liệu mật' },
+          { x: '52%', y: '50%', w: '36%', h: '22%', label: 'Xử lý tại máy' }
+        ],
+        bullets: [
+          'Đặt mật khẩu và dấu chìm bảo vệ tài liệu PDF quan trọng.',
+          'Che thông tin nhạy cảm khi cần hỏi AI mà không lộ dữ liệu mật.',
+          'Toàn bộ xử lý diễn ra cục bộ trên Windows.'
+        ]
+      }
+    ];
+
+    const demoTabs = document.querySelectorAll('.demo-tab');
+    const demoStage = document.getElementById('demo-stage');
+    const demoImg = document.getElementById('demo-img');
+    const demoScan = document.getElementById('demo-scanline');
+    const demoHL = document.getElementById('demo-highlights');
+    const demoProg = document.getElementById('demo-progress');
+    const demoWinTitle = document.getElementById('demo-win-title');
+    const demoKicker = document.getElementById('demo-kicker');
+    const demoTitle = document.getElementById('demo-title');
+    const demoBullets = document.getElementById('demo-bullets');
+    let currentTab = 0;
+    let autoTabTimer = null;
+
+    function triggerScanAndHighlights(item) {
+      if (!demoHL) return;
+      demoHL.innerHTML = '';
+      if (demoScan && !reduceMotion) {
+        demoScan.classList.remove('scanning');
+        void demoScan.offsetWidth;
+        demoScan.classList.add('scanning');
+      }
+      (item.highlights || []).forEach((h, i) => {
+        const box = document.createElement('div');
+        box.style.cssText = `left:${h.x};top:${h.y};width:${h.w};height:${h.h};`;
+        box.className = 'absolute rounded-xl border-2 border-electric2 bg-electric/10 shadow-[0_0_20px_rgba(59,130,246,0.45)] opacity-0 transition-opacity duration-300';
+        const lbl = document.createElement('span');
+        lbl.textContent = h.label;
+        lbl.className = 'absolute -top-3 left-2 rounded bg-electric px-2 py-0.5 text-[10px] font-bold text-white shadow';
+        box.appendChild(lbl);
+        demoHL.appendChild(box);
+        setTimeout(() => { box.style.opacity = '1'; }, reduceMotion ? 0 : 280 + i * 240);
+      });
+    }
+
+    function restartProgress() {
+      if (!demoProg || reduceMotion) return;
+      if (window.gsap) {
+        gsap.killTweensOf(demoProg);
+        gsap.fromTo(demoProg, { width: '0%' }, { width: '100%', duration: 6, ease: 'none' });
+      }
+    }
+
+    function selectDemoTab(idx, userTriggered = false) {
+      if (userTriggered && autoTabTimer) {
+        clearInterval(autoTabTimer);
+        autoTabTimer = null;
+        if (demoProg && window.gsap) gsap.killTweensOf(demoProg);
+      }
+      currentTab = idx % DEMO_MODULES.length;
+      const item = DEMO_MODULES[currentTab];
+
+      demoTabs.forEach((btn, i) => {
+        const active = i === currentTab;
+        btn.classList.toggle('border-electric', active);
+        btn.classList.toggle('bg-electric/15', active);
+        btn.classList.toggle('text-ink', active);
+        btn.classList.toggle('font-semibold', active);
+        btn.classList.toggle('border-line', !active);
+        btn.classList.toggle('bg-surface/70', !active);
+        btn.classList.toggle('text-muted', !active);
+      });
+
+      demoStage?.classList.add('switching');
+      demoWinTitle.textContent = item.title;
+      demoKicker.textContent = `Module 0${currentTab + 1}`;
+      demoTitle.textContent = item.title;
+      demoBullets.innerHTML = item.bullets.map((b) =>
+        `<li class="flex items-start gap-2"><span class="text-electric2 font-bold">✓</span><span>${b}</span></li>`
+      ).join('');
+
+      demoImg.setAttribute('src', item.img);
+      if (!reduceMotion && window.gsap) {
+        gsap.fromTo(demoImg, { opacity: 0.4, x: 18 }, { opacity: 1, x: 0, duration: 0.35, ease: 'power2.out' });
+      }
+      triggerScanAndHighlights(item);
+      if (!userTriggered) restartProgress();
+      setTimeout(() => demoStage?.classList.remove('switching'), 160);
+    }
+
+    demoTabs.forEach((btn) => {
+      btn.addEventListener('click', () => selectDemoTab(Number(btn.getAttribute('data-tab')), true));
+    });
+    document.querySelectorAll('.hub-node').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const idx = Number(btn.getAttribute('data-hub'));
+        selectDemoTab(idx, true);
+        document.getElementById('demo')?.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth' });
+      });
+    });
+    triggerScanAndHighlights(DEMO_MODULES[0]);
+    if (!reduceMotion) {
+      restartProgress();
+      autoTabTimer = setInterval(() => selectDemoTab((currentTab + 1) % DEMO_MODULES.length, false), 6000);
+    }
+    if (!reduceMotion && window.innerWidth >= 1024 && demoStage) {
+      demoStage.addEventListener('mousemove', (e) => {
+        const r = demoStage.getBoundingClientRect();
+        const dx = ((e.clientX - r.left) / r.width - 0.5) * 6;
+        const dy = ((e.clientY - r.top) / r.height - 0.5) * -6;
+        demoStage.style.transform = `perspective(1200px) rotateY(${dx.toFixed(2)}deg) rotateX(${dy.toFixed(2)}deg)`;
+      });
+      demoStage.addEventListener('mouseleave', () => { demoStage.style.transform = ''; });
+    }
+
+    // Copy SHA-256 button
+    const copyShaBtn = document.getElementById('copy-sha-btn');
+    const shaVal = document.getElementById('sha256-val');
+    copyShaBtn?.addEventListener('click', async () => {
+      const txt = shaVal?.textContent?.trim() || '';
       try {
         await navigator.clipboard.writeText(txt);
-        return true;
       } catch {
         const ta = document.createElement('textarea');
         ta.value = txt;
-        ta.style.position = 'fixed';
-        ta.style.opacity = '0';
         document.body.appendChild(ta);
         ta.select();
-        let ok = false;
-        try { ok = document.execCommand('copy'); } catch {}
+        try { document.execCommand('copy'); } catch {}
         ta.remove();
-        return ok;
       }
-    }
+      copyShaBtn.textContent = 'Đã sao chép ✓';
+      setTimeout(() => { copyShaBtn.textContent = 'Sao chép'; }, 2000);
+    });
 
-    // Floating Zalo Widget Controls
-    const zaloCard = document.getElementById('zalo-card');
-    function openZaloWidget(highlightPlan) {
-      if (!zaloCard) return;
-      zaloCard.classList.add('open');
-      document.querySelectorAll('.zalo-quick-btn').forEach((b) => {
-        b.classList.toggle('highlight', !!highlightPlan && b.getAttribute('data-zalo-plan') === highlightPlan);
+    // Subtle magnetic hover on desktop buttons
+    if (!reduceMotion && window.innerWidth >= 1024) {
+      document.querySelectorAll('.magnetic-btn').forEach((btn) => {
+        btn.addEventListener('mousemove', (e) => {
+          const r = btn.getBoundingClientRect();
+          const dx = (e.clientX - (r.left + r.width / 2)) * 0.14;
+          const dy = (e.clientY - (r.top + r.height / 2)) * 0.14;
+          btn.style.transform = `translate(${dx.toFixed(1)}px, ${dy.toFixed(1)}px)`;
+        });
+        btn.addEventListener('mouseleave', () => { btn.style.transform = ''; });
       });
     }
-    function toggleZaloWidget() {
-      if (!zaloCard) return;
-      zaloCard.classList.toggle('open');
-    }
-    document.getElementById('btn-zalo-fab')?.addEventListener('click', toggleZaloWidget);
-    document.getElementById('btn-zalo-pill')?.addEventListener('click', toggleZaloWidget);
-    document.getElementById('btn-zalo-close')?.addEventListener('click', () => zaloCard?.classList.remove('open'));
-    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') zaloCard?.classList.remove('open'); });
-    document.addEventListener('click', (e) => {
-      const dock = document.getElementById('zalo-dock');
-      if (zaloCard?.classList.contains('open') && dock && !dock.contains(e.target) && !e.target.closest('[data-open-zalo]')) {
-        zaloCard.classList.remove('open');
-      }
-    });
 
-    // Pricing tier buttons open Zalo Widget with chosen plan highlighted
-    document.querySelectorAll('[data-open-zalo]').forEach((btn) => {
-      btn.addEventListener('click', () => openZaloWidget(btn.getAttribute('data-open-zalo')));
-    });
+    // Mobile menu
+    const menuBtn = document.getElementById('menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    menuBtn?.addEventListener('click', () => mobileMenu?.classList.toggle('hidden'));
+    mobileMenu?.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => mobileMenu.classList.add('hidden')));
 
-    // Quick-message buttons: copy Vietnamese inquiry + open Zalo chat
-    document.querySelectorAll('.zalo-quick-btn').forEach((btn) => {
-      btn.addEventListener('click', async () => {
-        const msg = btn.getAttribute('data-zalo-msg') || '';
-        if (msg) await copyTextSilent(msg);
-        showZaloToast('Đã sao chép lời nhắn & đang mở Zalo 0945.626.627...');
-        window.open(ZALO_URL, '_blank', 'noopener,noreferrer');
+    // Tech Assistant Chat Widget (rule-based, sessionStorage, NO backend)
+    (() => {
+      const fab = document.getElementById('chat-fab');
+      const panel = document.getElementById('chat-panel');
+      const closeBtn = document.getElementById('chat-close-btn');
+      const muteBtn = document.getElementById('chat-mute-btn');
+      const msgsEl = document.getElementById('chat-messages');
+      const form = document.getElementById('chat-form');
+      const input = document.getElementById('chat-input');
+      const STORE_KEY = 'stellar_chat_v1';
+      const DL_URL = 'https://github.com/Stellar-Office/stellar-office.github.io/releases/latest/download/StellarOffice_Setup_Offline.exe';
+      let muted = reduceMotion;
+      let greeted = false;
+
+      const playTing = () => {
+        if (muted || reduceMotion) return;
+        try {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (!AC) return;
+          const ctx = new AC();
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(880, ctx.currentTime);
+          gain.gain.setValueAtTime(0.05, ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.16);
+          osc.connect(gain); gain.connect(ctx.destination);
+          osc.start(); osc.stop(ctx.currentTime + 0.16);
+        } catch {}
+      };
+
+      const loadHistory = () => {
+        try { return JSON.parse(sessionStorage.getItem(STORE_KEY) || '[]'); } catch { return []; }
+      };
+      const saveHistory = (items) => {
+        try { sessionStorage.setItem(STORE_KEY, JSON.stringify(items.slice(-30))); } catch {}
+      };
+
+      const zaloCardHtml = () => `
+        <div class="mt-2 rounded-xl border border-electric/40 bg-bg1 p-3 space-y-2 text-[11px] text-muted">
+          <div class="font-bold text-ink">Chat trực tiếp với đội ngũ StellarOffice</div>
+          <div class="space-y-1">
+            <div><strong class="text-electric2">①</strong> Bấm nút "Mở Zalo" bên dưới</div>
+            <div><strong class="text-electric2">②</strong> Gửi tin <strong>"Stellar"</strong> kèm nhu cầu (tải app / báo giá / kích hoạt)</div>
+            <div><strong class="text-electric2">③</strong> Nếu kích hoạt: dán Mã Máy (STELLAR-xxxx-xxxx, lấy bằng nút "Sao chép" trong app)</div>
+          </div>
+          <div class="flex flex-wrap gap-1.5 pt-1">
+            <a href="https://zalo.me/0945626627" target="_blank" rel="noopener noreferrer" class="rounded-lg bg-gradient-to-r from-electric to-electric2 px-3 py-1.5 font-bold text-white">Mở Zalo</a>
+            <a href="tel:0945626627" class="rounded-lg border border-line bg-surface px-2.5 py-1.5 font-semibold text-ink">Gọi 0945 626 627</a>
+            <button type="button" class="copy-zalo-btn rounded-lg border border-line bg-surface px-2.5 py-1.5 font-semibold text-ink">Sao chép số Zalo</button>
+          </div>
+        </div>
+      `;
+
+      const appendBubble = (role, html, animateText = false, plainText = '') => {
+        const wrap = document.createElement('div');
+        wrap.className = role === 'user' ? 'flex justify-end' : 'flex justify-start';
+        const bubble = document.createElement('div');
+        bubble.className = role === 'user'
+          ? 'max-w-[85%] rounded-2xl rounded-br-sm bg-electric px-3 py-2 text-white'
+          : 'max-w-[90%] rounded-2xl rounded-bl-sm border border-line bg-surface px-3 py-2 text-ink';
+        wrap.appendChild(bubble);
+        msgsEl.appendChild(wrap);
+        if (animateText && plainText && !reduceMotion) {
+          let idx = 0;
+          const timer = setInterval(() => {
+            idx += 2;
+            bubble.textContent = plainText.slice(0, idx);
+            msgsEl.scrollTop = msgsEl.scrollHeight;
+            if (idx >= plainText.length) clearInterval(timer);
+          }, 16);
+        } else {
+          bubble.innerHTML = html;
+        }
+        msgsEl.scrollTop = msgsEl.scrollHeight;
+      };
+
+      const renderHistory = () => {
+        msgsEl.innerHTML = '';
+        const hist = loadHistory();
+        if (hist.length > 0) {
+          greeted = true;
+          hist.forEach((m) => appendBubble(m.role, m.html, false));
+        }
+      };
+
+      const respondFor = (query) => {
+        const q = query.toLowerCase();
+        if (/kích hoạt|key|so2|mã máy/.test(q)) {
+          return `Cách kích hoạt: Mở app → bấm <strong>"Sao chép"</strong> Mã Máy → gửi qua Zalo → nhận mã <strong>SO2-…</strong> dán vào ô Kích hoạt.` + zaloCardHtml();
+        }
+        if (/tải|cài|smartscreen|link|download/.test(q)) {
+          return `Tải bản cài đặt Windows (200 MB · v3.0): <a href="${DL_URL}" class="underline text-electric2 font-semibold">StellarOffice_Setup_Offline.exe</a><br/>3 bước: (1) Tải file → (2) Chạy cài đặt (nếu SmartScreen cảnh báo: chọn <strong>More info → Run anyway</strong>) → (3) Mở app dùng thử.`;
+        }
+        if (/mạng|offline|gửi file|bảo mật|lộ/.test(q)) {
+          return `Không. StellarOffice xử lý 100% trên máy tính Windows của bạn, tài liệu không rời máy và có thể chạy khi ngắt mạng.`;
+        }
+        if (/dùng thử|trial|giới hạn/.test(q)) {
+          return `Bản dùng thử đầy đủ tính năng, giới hạn khối lượng tải về: <strong>3 trang PDF · 10 HĐ XML · 5 phiếu lương · 30 GD sao kê</strong>.`;
+        }
+        if (/giá|mua|báo giá|module|combo|full/.test(q)) {
+          return `Bạn có thể chọn Dùng thử miễn phí, mua theo từng module, Combo hoặc Bản FULL. Kết nối Zalo để nhận báo giá ưu đãi:` + zaloCardHtml();
+        }
+        if (/người thật|zalo|tư vấn|hỗ trợ|gặp/.test(q)) {
+          return `Mình kết nối bạn với đội ngũ hỗ trợ trực tiếp qua Zalo nhé:` + zaloCardHtml();
+        }
+        return `Câu này mình chuyển cho đội ngũ nhé:` + zaloCardHtml();
+      };
+
+      const pushBotReply = (html) => {
+        const typing = document.createElement('div');
+        typing.className = 'flex justify-start';
+        typing.innerHTML = `<div class="rounded-2xl border border-line bg-surface px-3 py-2 flex items-center gap-1"><span class="typing-dot"></span><span class="typing-dot"></span><span class="typing-dot"></span></div>`;
+        msgsEl.appendChild(typing);
+        msgsEl.scrollTop = msgsEl.scrollHeight;
+        setTimeout(() => {
+          typing.remove();
+          appendBubble('bot', html, false);
+          playTing();
+          const hist = loadHistory();
+          hist.push({ role: 'bot', html });
+          saveHistory(hist);
+        }, reduceMotion ? 20 : 320);
+      };
+
+      const handleUserText = (text) => {
+        const clean = text.trim();
+        if (!clean) return;
+        const safe = clean.replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        appendBubble('user', safe, false);
+        const hist = loadHistory();
+        hist.push({ role: 'user', html: safe });
+        saveHistory(hist);
+        pushBotReply(respondFor(clean));
+      };
+
+      const openChat = () => {
+        panel.classList.remove('hidden');
+        if (!reduceMotion && window.gsap) {
+          gsap.fromTo(panel, { opacity: 0, y: 24, scale: 0.96 }, { opacity: 1, y: 0, scale: 1, duration: 0.25, ease: 'power2.out' });
+        }
+        if (!greeted) {
+          greeted = true;
+          const greeting = 'Xin chào 👋 Mình là trợ lý tự động của StellarOffice. Bạn cần hỗ trợ gì?';
+          const typing = document.createElement('div');
+          typing.className = 'flex justify-start';
+          typing.innerHTML = `<div class="rounded-2xl border border-line bg-surface px-3 py-2 flex items-center gap-1"><span class="typing-dot"></span><span class="typing-dot"></span><span class="typing-dot"></span></div>`;
+          msgsEl.appendChild(typing);
+          setTimeout(() => {
+            typing.remove();
+            appendBubble('bot', greeting, true, greeting);
+            playTing();
+            const hist = loadHistory();
+            hist.push({ role: 'bot', html: greeting });
+            saveHistory(hist);
+          }, reduceMotion ? 10 : 350);
+        }
+      };
+
+      renderHistory();
+      fab?.addEventListener('click', () => {
+        if (panel.classList.contains('hidden')) openChat();
+        else panel.classList.add('hidden');
       });
-    });
-
-    // Copy phone buttons
-    async function handleCopyPhone() {
-      await copyTextSilent(ZALO_PHONE);
-      showZaloToast('Đã sao chép số Zalo: 0945.626.627');
-    }
-    document.getElementById('btn-copy-zalo-widget')?.addEventListener('click', handleCopyPhone);
-    document.getElementById('btn-copy-zalo-cta')?.addEventListener('click', handleCopyPhone);
-
-    // Interactive Hero Mini-Window Tabs
-    document.querySelectorAll('.mock-nav-btn').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const target = btn.getAttribute('data-mock');
-        document.querySelectorAll('.mock-nav-btn').forEach((b) => b.classList.toggle('active', b === btn));
-        document.querySelectorAll('.mock-stage-pane').forEach((p) => p.classList.toggle('active', p.id === 'mock-' + target));
+      closeBtn?.addEventListener('click', () => panel.classList.add('hidden'));
+      muteBtn?.addEventListener('click', () => {
+        muted = !muted;
+        muteBtn.style.opacity = muted ? '0.45' : '1';
       });
-    });
-
-    // Interactive Role / Department Tabs
-    document.querySelectorAll('.role-tab-btn').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const role = btn.getAttribute('data-role');
-        document.querySelectorAll('.role-tab-btn').forEach((b) => b.classList.toggle('active', b === btn));
-        document.querySelectorAll('.role-pane').forEach((p) => p.classList.toggle('active', p.id === 'role-' + role));
+      document.querySelectorAll('.chat-chip').forEach((btn) => {
+        btn.addEventListener('click', () => handleUserText(btn.getAttribute('data-chip') || btn.textContent));
       });
-    });
-
-    // Interactive FAQ Accordion
-    document.querySelectorAll('.faq-q').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const item = btn.closest('.faq-item');
-        const wasOpen = item.classList.contains('open');
-        document.querySelectorAll('.faq-item').forEach((el) => el.classList.remove('open'));
-        if (!wasOpen) item.classList.add('open');
+      form?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const val = input.value;
+        input.value = '';
+        handleUserText(val);
       });
-    });
+      msgsEl?.addEventListener('click', async (e) => {
+        const btn = e.target.closest('.copy-zalo-btn');
+        if (!btn) return;
+        try { await navigator.clipboard.writeText('0945626627'); } catch {}
+        btn.textContent = 'Đã chép 0945626627 ✓';
+      });
+    })();
   </script>
 </body>
 </html>
