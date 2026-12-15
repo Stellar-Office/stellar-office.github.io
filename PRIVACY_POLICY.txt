@@ -1,0 +1,29 @@
+CHÍNH SÁCH QUYỀN RIÊNG TƯ — STELLAROFFICE
+Phiên bản áp dụng: v2.0 (Cập nhật: 2026)
+
+1. NGUYÊN TẮC CỐT LÕI: XỬ LÝ TẠI MÁY (OFFLINE-FIRST)
+- StellarOffice hoạt động ngoại tuyến trên máy tính của bạn.
+- Tài liệu PDF, Word, Excel, hóa đơn XML, sao kê ngân hàng của bạn KHÔNG được gửi ra máy chủ bên ngoài trong chế độ mặc định.
+
+2. CHẾ ĐỘ AI TRỰC TUYẾN (TÙY CHỌN, TẮT SẴN)
+- Tính năng AI OCR trực tuyến (Gemini) luôn TẮT mặc định.
+- Chỉ khi bạn chủ động bật và nhập API Key cá nhân, hình ảnh trang tài liệu mới được gửi trực tiếp từ máy bạn tới API của nhà cung cấp AI bạn chọn.
+- API Key được mã hóa bằng Windows DPAPI và lưu riêng tại %APPDATA%\StellarOffice.
+
+3. CẬP NHẬT & TẢI GÓI CÀI ĐẶT
+- Bộ cài tải nhẹ (StellarOffice_Setup.exe) chỉ kết nối tới máy chủ phát hành để tải các gói phần mềm (core, ocr-vn, ai-pack) và kiểm tra mã băm SHA256.
+- Kết nối sử dụng kho chứng chỉ SSL mặc định của Windows, không bỏ qua xác thực SSL.
+
+4. BẢN QUYỀN & DỮ LIỆU CÁ NHÂN
+- StellarOffice không thu thập nhật ký sử dụng, không theo dõi nội dung tệp tin, không tự động gửi báo cáo lỗi.
+- Khi bạn bấm "Gửi góp ý", ứng dụng chỉ mở bản nháp email/Zalo để bạn tự kiểm tra và quyết định gửi.
+
+5. LIÊN HỆ HỖ TRỢ
+- Email: support@stellaroffice.vn
+- Mã nguồn mở bên thứ ba: xem tệp THIRD_PARTY_NOTICES.txt trong thư mục cài đặt.
+
+- Dấu dùng thử 7 ngày Pro: để quản lý lượt dùng thử công bằng, ứng dụng lưu 1 dấu đã dùng thử (mã băm của mã máy, KHÔNG chứa dữ liệu cá nhân hay tài liệu của bạn) tại Registry `HKCU\Software\StellarOffice` và tệp ẩn trong `%LOCALAPPDATA%\StellarOffice`; dấu này không bị xóa khi gỡ cài đặt.
+
+## Kiểm tra phiên bản mới (tùy chọn, mặc định bật — có thể tắt trong Cài đặt)
+- Khi mở ứng dụng (tối đa 1 lần mỗi 24 giờ), StellarOffice có thể gửi 1 yêu cầu `GET` HTTPS chỉ đọc tệp `manifest.json` (và chữ ký ECDSA P-256 `manifest.json.sig`) để kiểm tra có bản cập nhật mới hơn hay không.
+- Yêu cầu này KHÔNG gửi mã máy, KHÔNG gửi license key, KHÔNG gửi tên hay nội dung tài liệu. Ứng dụng KHÔNG tự tải xuống hay tự cài đặt; khi tắt công tắc "Tự kiểm tra bản mới" trong Cài đặt, ứng dụng không gửi bất kỳ yêu cầu mạng nào.
