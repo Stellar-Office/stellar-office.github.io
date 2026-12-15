@@ -500,7 +500,7 @@
           </div>
 
           <h2 class="text-xl font-bold text-ink">StellarOffice_Setup_Offline.exe</h2>
-          <p class="text-xs text-muted">Dung lượng: 200 MB · Yêu cầu: Windows 10/11 64-bit · Dùng thử: 3 trang PDF · 10 hóa đơn XML · 5 phiếu lương · 30 giao dịch sao kê.</p>
+          <p class="text-xs text-muted">Dung lượng: 200 MB · Yêu cầu: Windows 10/11 64-bit · Dùng thử: 3 lượt miễn phí cho mỗi module (mỗi lượt tối đa 3 trang PDF · 10 hóa đơn XML · 5 phiếu lương · 30 giao dịch sao kê).</p>
 
           <div class="rounded-lg border border-line bg-bg0 p-3 flex items-center justify-between gap-2">
             <div class="min-w-0">
@@ -643,7 +643,7 @@
                 <span>Bản dùng thử có giới hạn gì?</span>
                 <i data-lucide="chevron-down" class="h-4 w-4 text-muted transition group-open:rotate-180"></i>
               </summary>
-              <p class="mt-2 text-xs text-muted leading-relaxed">Đầy đủ tính năng, giới hạn khối lượng: 3 trang PDF, 10 hóa đơn XML, 5 phiếu lương và 30 giao dịch sao kê.</p>
+              <p class="mt-2 text-xs text-muted leading-relaxed">Đầy đủ tính năng, 3 lượt miễn phí cho mỗi module; mỗi lượt tối đa 3 trang PDF, 10 hóa đơn XML, 5 phiếu lương, 30 giao dịch sao kê.</p>
             </details>
           </div>
         </div>
@@ -1297,7 +1297,7 @@
           return `Không. StellarOffice xử lý 100% trên máy tính Windows của bạn, tài liệu không rời máy và có thể chạy khi ngắt mạng.`;
         }
         if (/dùng thử|trial|giới hạn/.test(q)) {
-          return `Bản dùng thử đầy đủ tính năng, giới hạn khối lượng tải về: <strong>3 trang PDF · 10 HĐ XML · 5 phiếu lương · 30 GD sao kê</strong>.`;
+          return `Bản dùng thử đầy đủ tính năng: <strong>3 lượt miễn phí cho mỗi module</strong>. Mỗi lượt tối đa 3 trang PDF · 10 HĐ XML · 5 phiếu lương · 30 GD sao kê.`;
         }
         if (/giá|mua|báo giá|module|combo|full/.test(q)) {
           return `Bạn có thể chọn Dùng thử miễn phí, mua theo từng module, Combo hoặc Bản FULL. Kết nối Zalo để nhận báo giá ưu đãi:` + zaloCardHtml();
